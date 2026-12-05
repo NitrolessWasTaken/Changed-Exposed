@@ -8,7 +8,7 @@ import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.nitroless.changed_exposed.ChangedExposed;
-import net.nitroless.changed_exposed.ChangedExposedConfig;
+import net.nitroless.changed_exposed.ChangedExposedServerConfig;
 import net.nitroless.changed_exposed.pale.util.EquipmentChecks;
 
 import static net.ltxprogrammer.changed.process.Pale.*;
@@ -41,7 +41,7 @@ public class Commands {
 
                                     // only works if debug mode is enabled
                                     // this is because it it shows some gameplay critical information
-                                    if (ChangedExposedConfig.DEBUG.get()) {
+                                    if (ChangedExposedServerConfig.DEBUG.get()) {
                                         if (executor.getPlayer() == null) {
                                             executor.sendFailure(Component.translatable("changed_exposed.command.dumpDebugInfo.invalid"));
                                             return 0;

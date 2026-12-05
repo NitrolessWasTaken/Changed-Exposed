@@ -1,16 +1,13 @@
 package net.nitroless.changed_exposed;
 
-import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.config.ModConfigEvent;
-import net.minecraftforge.registries.ForgeRegistries;
 
 // An example config class. This is not required, but it's a good idea to have one to keep your config organized.
 // Demonstrates how to use Forge's config APIs
-@Mod.EventBusSubscriber(modid = ChangedExposed.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
-public class ChangedExposedConfig
+public class ChangedExposedServerConfig
 {
     private static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
 
@@ -114,42 +111,11 @@ public class ChangedExposedConfig
                 .define("nerfLatex", true);
         BUILDER.pop();
 
-        DEBUG = BUILDER.comment("Do not turn this on unless specifically requested").define("debug", false);
+        DEBUG = BUILDER
+                .comment("Don't enable this unless specifically asked.")
+                .define("debug", false);
     }
 
     static final ForgeConfigSpec SPEC = BUILDER.build();
-
-    private static boolean validateItemName(final Object obj)
-    {
-        return obj instanceof final String itemName && ForgeRegistries.ITEMS.containsKey(ResourceLocation.parse(itemName));
-    }
-
-    @SubscribeEvent
-    static void onLoad(final ModConfigEvent event)
-    {
-        if (DEBUG.get()) {
-            // don't @ me
-            // ...so toString() did NOT mean what i thought it did
-            ChangedExposed.LOGGER.debug("PALE_INFECTED_THRESHOLD = " + PALE_INFECTED_THRESHOLD.get());
-            ChangedExposed.LOGGER.debug("PALE_STAGE1_THRESHOLD = " + PALE_STAGE1_THRESHOLD.get());
-            ChangedExposed.LOGGER.debug("PALE_STAGE2_THRESHOLD = " + PALE_STAGE2_THRESHOLD.get());
-            ChangedExposed.LOGGER.debug("PALE_STAGE3_THRESHOLD = " + PALE_STAGE3_THRESHOLD.get());
-            ChangedExposed.LOGGER.debug("PALE_TERMINAL_THRESHOLD = " + PALE_TERMINAL_THRESHOLD.get());
-
-            ChangedExposed.LOGGER.debug("PALE_STAGE1_DMG_TIMER = " + PALE_STAGE1_DMG_TIMER.get());
-            ChangedExposed.LOGGER.debug("PALE_STAGE2_DMG_TIMER = " + PALE_STAGE2_DMG_TIMER.get());
-            ChangedExposed.LOGGER.debug("PALE_STAGE3_DMG_TIMER = " + PALE_STAGE3_DMG_TIMER.get());
-            ChangedExposed.LOGGER.debug("PALE_TERMINAL_DMG_TIMER = " + PALE_TERMINAL_DMG_TIMER.get());
-
-            ChangedExposed.LOGGER.debug("PALE_STAGE1_DMG = " + PALE_STAGE1_DMG.get());
-            ChangedExposed.LOGGER.debug("PALE_STAGE2_DMG = " + PALE_STAGE2_DMG.get());
-            ChangedExposed.LOGGER.debug("PALE_STAGE3_DMG = " + PALE_STAGE3_DMG.get());
-            ChangedExposed.LOGGER.debug("PALE_TERMINAL_DMG = " + PALE_TERMINAL_DMG.get());
-
-            ChangedExposed.LOGGER.debug("PALE_EFFECTIVITY_RANGE = " + PALE_EFFECTIVITY_RANGE.get());
-            ChangedExposed.LOGGER.debug("PALE_CURE_CHANCE = " + PALE_CURE_CHANCE.get());
-
-            ChangedExposed.LOGGER.debug("NERF_LATEX = " + NERF_LATEX.get());
-        }
-    }
 }
+

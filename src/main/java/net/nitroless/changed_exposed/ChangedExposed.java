@@ -1,5 +1,6 @@
 package net.nitroless.changed_exposed;
 
+import com.google.common.eventbus.Subscribe;
 import com.mojang.logging.LogUtils;
 import net.ltxprogrammer.changed.Changed;
 import net.minecraft.core.registries.Registries;
@@ -26,6 +27,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
+import net.minecraftforge.fml.event.config.ModConfigEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -54,6 +56,7 @@ public class ChangedExposed {
 
     public static final RegistryObject<CreativeModeTab> EXPOSED = CREATIVE_MODE_TABS.register("changed_exposed", () -> CreativeModeTab.builder().icon(() -> EXAMPLE_ITEM.get().getDefaultInstance()).displayItems((parameters, output) -> {
         output.accept(EXAMPLE_ITEM.get()); // Add the example item to the tab. For your own tabs, this method is preferred over the event
+        output.accept(EXAMPLE_BLOCK_ITEM.get());
     }).build());
 
 
@@ -72,13 +75,14 @@ public class ChangedExposed {
 
         modEventBus.addListener(this::addCreative);
 
-        ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, ChangedExposedConfig.SPEC);
+        ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, ChangedExposedServerConfig.SPEC);
+        ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, ChangedExposedClientConfig.SPEC);
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
         // Some common setup code
-        LOGGER.info("exposure in progress");
-        Changed.LOGGER.info("(changed_exposed) hello changed mod logger. this is a good sign!");
+        LOGGER.info("wee are loading");
+        Changed.LOGGER.info("(changed_exposed) hello changed mod");
     }
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == ChangedExposed.EXPOSED.getKey()) event.accept(EXAMPLE_BLOCK_ITEM);
@@ -87,10 +91,33 @@ public class ChangedExposed {
         event.register(IPlayerData.class);
     }
 
-    // You can use SubscribeEvent and let the Event Bus discover methods to call
     @SubscribeEvent
     public void onServerStarted(ServerStartedEvent event) {
         LOGGER.info("hello minecraft world");
+        if (ChangedExposedServerConfig.DEBUG.get()) {
+            // don't @ me
+            // ...so toString() did NOT mean what i thought it did
+            ChangedExposed.LOGGER.info("PALE_INFECTED_THRESHOLD = " + ChangedExposedServerConfig.PALE_INFECTED_THRESHOLD.get());
+            ChangedExposed.LOGGER.info("PALE_STAGE1_THRESHOLD = " + ChangedExposedServerConfig.PALE_STAGE1_THRESHOLD.get());
+            ChangedExposed.LOGGER.info("PALE_STAGE2_THRESHOLD = " + ChangedExposedServerConfig.PALE_STAGE2_THRESHOLD.get());
+            ChangedExposed.LOGGER.info("PALE_STAGE3_THRESHOLD = " + ChangedExposedServerConfig.PALE_STAGE3_THRESHOLD.get());
+            ChangedExposed.LOGGER.info("PALE_TERMINAL_THRESHOLD = " + ChangedExposedServerConfig.PALE_TERMINAL_THRESHOLD.get());
+
+            ChangedExposed.LOGGER.info("PALE_STAGE1_DMG_TIMER = " + ChangedExposedServerConfig.PALE_STAGE1_DMG_TIMER.get());
+            ChangedExposed.LOGGER.info("PALE_STAGE2_DMG_TIMER = " + ChangedExposedServerConfig.PALE_STAGE2_DMG_TIMER.get());
+            ChangedExposed.LOGGER.info("PALE_STAGE3_DMG_TIMER = " + ChangedExposedServerConfig.PALE_STAGE3_DMG_TIMER.get());
+            ChangedExposed.LOGGER.info("PALE_TERMINAL_DMG_TIMER = " + ChangedExposedServerConfig.PALE_TERMINAL_DMG_TIMER.get());
+
+            ChangedExposed.LOGGER.debug("PALE_STAGE1_DMG = " + ChangedExposedServerConfig.PALE_STAGE1_DMG.get());
+            ChangedExposed.LOGGER.debug("PALE_STAGE2_DMG = " + ChangedExposedServerConfig.PALE_STAGE2_DMG.get());
+            ChangedExposed.LOGGER.debug("PALE_STAGE3_DMG = " + ChangedExposedServerConfig.PALE_STAGE3_DMG.get());
+            ChangedExposed.LOGGER.debug("PALE_TERMINAL_DMG = " + ChangedExposedServerConfig.PALE_TERMINAL_DMG.get());
+
+            ChangedExposed.LOGGER.debug("PALE_EFFECTIVITY_RANGE = " + ChangedExposedServerConfig.PALE_EFFECTIVITY_RANGE.get());
+            ChangedExposed.LOGGER.debug("PALE_CURE_CHANCE = " + ChangedExposedServerConfig.PALE_CURE_CHANCE.get());
+
+            ChangedExposed.LOGGER.debug("NERF_LATEX = " + ChangedExposedServerConfig.NERF_LATEX.get());
+        }
     }
 
     @Mod.EventBusSubscriber(modid = MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
@@ -108,9 +135,9 @@ public class ChangedExposed {
                 event.getOriginal().getCapability(PlayerDataProvider.PLAYER_DATA).ifPresent(oldData -> {
                     event.getEntity().getCapability(PlayerDataProvider.PLAYER_DATA).ifPresent(newData -> {
                         newData.setCuredState(oldData.getCuredState());
-                        if (!ChangedExposedConfig.PALE_CLEAR_ON_DEATH.get()) {
+                        if (!ChangedExposedServerConfig.PALE_CLEAR_ON_DEATH.get()) {
                             // coulda put it in one line but ew
-                            final int amount = (int)(ChangedExposedConfig.PALE_REGRESS_ON_DEATH_AMOUNT.get()*20);
+                            final int amount = (int)(ChangedExposedServerConfig.PALE_REGRESS_ON_DEATH_AMOUNT.get()*20);
                             newData.setExposure(oldData.getExposure() - amount);
                         }
                     });
@@ -132,7 +159,5 @@ public class ChangedExposed {
 
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {
-        // Do something when the server starts
-        // LOGGER.info("");
     }
 }

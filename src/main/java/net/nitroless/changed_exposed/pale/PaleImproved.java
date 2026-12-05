@@ -2,14 +2,12 @@ package net.nitroless.changed_exposed.pale;
 
 import net.ltxprogrammer.changed.init.ChangedDamageSources;
 import net.ltxprogrammer.changed.init.ChangedGameRules;
-import net.ltxprogrammer.changed.init.ChangedTags;
 import net.ltxprogrammer.changed.process.Pale;
 import net.ltxprogrammer.changed.process.ProcessTransfur;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
-import net.nitroless.changed_exposed.ChangedExposedConfig;
+import net.nitroless.changed_exposed.ChangedExposedServerConfig;
 import net.nitroless.changed_exposed.pale.util.ProximityChecks;
 import net.nitroless.changed_exposed.player.IPlayerData;
 import net.nitroless.changed_exposed.player.PlayerDataProvider;
@@ -81,7 +79,7 @@ public class PaleImproved {
 
     public static boolean tryCurePale(Player player) {
         boolean result = false;
-        int chance = ChangedExposedConfig.PALE_CURE_CHANCE.get();
+        int chance = ChangedExposedServerConfig.PALE_CURE_CHANCE.get();
         int roll = Math.toIntExact(Math.round(Math.random() * 100));
 
         if (roll < chance) {
@@ -110,23 +108,23 @@ public class PaleImproved {
         int heavyEntityExposureAmount = ProximityChecks.entityProximityHeavyExposureAmount(player);
         int playerExposureAmount;
 
-        final int PALE_INFECTED_THRESHOLD = (int)(ChangedExposedConfig.PALE_INFECTED_THRESHOLD.get()*20);
-        final int PALE_STAGE1_THRESHOLD = (int)(ChangedExposedConfig.PALE_STAGE1_THRESHOLD.get()*20) + PALE_INFECTED_THRESHOLD;
-        final int PALE_STAGE2_THRESHOLD = (int)(ChangedExposedConfig.PALE_STAGE2_THRESHOLD.get()*20) + PALE_STAGE1_THRESHOLD;
-        final int PALE_STAGE3_THRESHOLD = (int)(ChangedExposedConfig.PALE_STAGE3_THRESHOLD.get()*20) + PALE_STAGE2_THRESHOLD;
-        final int PALE_TERMINAL_THRESHOLD = (int)(ChangedExposedConfig.PALE_TERMINAL_THRESHOLD.get()*20) + PALE_STAGE3_THRESHOLD;
+        final int PALE_INFECTED_THRESHOLD = (int)(ChangedExposedServerConfig.PALE_INFECTED_THRESHOLD.get()*20);
+        final int PALE_STAGE1_THRESHOLD = (int)(ChangedExposedServerConfig.PALE_STAGE1_THRESHOLD.get()*20) + PALE_INFECTED_THRESHOLD;
+        final int PALE_STAGE2_THRESHOLD = (int)(ChangedExposedServerConfig.PALE_STAGE2_THRESHOLD.get()*20) + PALE_STAGE1_THRESHOLD;
+        final int PALE_STAGE3_THRESHOLD = (int)(ChangedExposedServerConfig.PALE_STAGE3_THRESHOLD.get()*20) + PALE_STAGE2_THRESHOLD;
+        final int PALE_TERMINAL_THRESHOLD = (int)(ChangedExposedServerConfig.PALE_TERMINAL_THRESHOLD.get()*20) + PALE_STAGE3_THRESHOLD;
 
-        final int PALE_STAGE1_DMG_INTERVAL = (int)(ChangedExposedConfig.PALE_STAGE1_DMG_TIMER.get()*20);
-        final int PALE_STAGE2_DMG_INTERVAL = (int)(ChangedExposedConfig.PALE_STAGE2_DMG_TIMER.get()*20);
-        final int PALE_STAGE3_DMG_INTERVAL = (int)(ChangedExposedConfig.PALE_STAGE3_DMG_TIMER.get()*20);
-        final int PALE_TERMINAL_DMG_INTERVAL = (int)(ChangedExposedConfig.PALE_TERMINAL_DMG_TIMER.get()*20);
+        final int PALE_STAGE1_DMG_INTERVAL = (int)(ChangedExposedServerConfig.PALE_STAGE1_DMG_TIMER.get()*20);
+        final int PALE_STAGE2_DMG_INTERVAL = (int)(ChangedExposedServerConfig.PALE_STAGE2_DMG_TIMER.get()*20);
+        final int PALE_STAGE3_DMG_INTERVAL = (int)(ChangedExposedServerConfig.PALE_STAGE3_DMG_TIMER.get()*20);
+        final int PALE_TERMINAL_DMG_INTERVAL = (int)(ChangedExposedServerConfig.PALE_TERMINAL_DMG_TIMER.get()*20);
 
         // i dont trust that there is no warning for slapping an integer into a float variable
         // im probably just schizo and java is smart tho
-        final float PALE_STAGE1_DMG_AMOUNT = (float)ChangedExposedConfig.PALE_STAGE1_DMG.get();
-        final float PALE_STAGE2_DMG_AMOUNT = (float)ChangedExposedConfig.PALE_STAGE2_DMG.get();
-        final float PALE_STAGE3_DMG_AMOUNT = (float)ChangedExposedConfig.PALE_STAGE3_DMG.get();
-        final float PALE_TERMINAL_DMG_AMOUNT = (float)ChangedExposedConfig.PALE_TERMINAL_DMG.get();
+        final float PALE_STAGE1_DMG_AMOUNT = (float) ChangedExposedServerConfig.PALE_STAGE1_DMG.get();
+        final float PALE_STAGE2_DMG_AMOUNT = (float) ChangedExposedServerConfig.PALE_STAGE2_DMG.get();
+        final float PALE_STAGE3_DMG_AMOUNT = (float) ChangedExposedServerConfig.PALE_STAGE3_DMG.get();
+        final float PALE_TERMINAL_DMG_AMOUNT = (float) ChangedExposedServerConfig.PALE_TERMINAL_DMG.get();
 
         AtomicInteger localExposure = new AtomicInteger(0);
 
@@ -197,7 +195,7 @@ public class PaleImproved {
             }
         }
 
-        if (ChangedExposedConfig.DEBUG.get()) {
+        if (ChangedExposedServerConfig.DEBUG.get()) {
             if (isCured(player))
                 player.displayClientMessage(Component.translatable("changed_exposed.debug.cured"), true);
             else

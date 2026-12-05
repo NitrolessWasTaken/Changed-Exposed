@@ -22,21 +22,13 @@ public class DebugHUD {
         if (mc.options.hideGui) return;
         if (!ChangedExposedClientConfig.DEBUG_HUD.get()) return;
 
-        Component no_debug_translation = Component.translatable("changed_exposed.debug.hud.no_debug");
-        Component no_debug_advice_translation = Component.translatable("changed_exposed.debug.hud.no_debug_advice");
-        Component exposure_ticks_text_translation = Component.translatable("changed_exposed.debug.hud.exposure_ticks");
-        Component exposure_seconds_text_translation = Component.translatable("changed_exposed.debug.hud.exposure_seconds");
-        Component cured_state_text_translation = Component.translatable("changed_exposed.debug.hud.cured_state");
-        Component light_protect_text_translation = Component.translatable("changed_exposed.debug.hud.light_protected");
-        Component heavy_protect_text_translation = Component.translatable("changed_exposed.debug.hud.heavy_protected");
-
-        String no_debug = no_debug_translation.getString();
-        String no_debug_advice = no_debug_advice_translation.getString();
-        String exposure_ticks_text = exposure_ticks_text_translation.getString();
-        String exposure_seconds_text = exposure_seconds_text_translation.getString();
-        String cured_state_text = cured_state_text_translation.getString();
-        String light_protect_text = light_protect_text_translation.getString();
-        String heavy_protect_text = heavy_protect_text_translation.getString();
+        String no_debug = Component.translatable("changed_exposed.debug.hud.no_debug").getString();
+        String no_debug_advice = Component.translatable("changed_exposed.debug.hud.no_debug_advice").getString();
+        String exposure_ticks_text = Component.translatable("changed_exposed.debug.hud.exposure_ticks").getString();
+        String exposure_seconds_text = Component.translatable("changed_exposed.debug.hud.exposure_seconds").getString();
+        String cured_state_text = Component.translatable("changed_exposed.debug.hud.cured_state").getString();
+        String light_protect_text = Component.translatable("changed_exposed.debug.hud.light_protected").getString();
+        String heavy_protect_text = Component.translatable("changed_exposed.debug.hud.heavy_protected").getString();
 
         int exposure_ticks = 0;
         int value1 = exposure_ticks*100;
@@ -51,7 +43,7 @@ public class DebugHUD {
             guiGraphics.drawString(mc.font, no_debug_advice, 5, 15, 0xFFFF0000, true);
         }
         else {
-            guiGraphics.fill(3,3,180,54,0x88000000);
+            guiGraphics.fill(3,3,180,55,0x88000000);
             guiGraphics.drawString(mc.font, exposure_ticks_text + " " + exposure_ticks, 5, 5, 0xFFFFFFFF, true);
             guiGraphics.drawString(mc.font, exposure_seconds_text + " " + exposure_seconds, 5, 15, 0xFFFFFFFF, true);
             guiGraphics.drawString(mc.font, cured_state_text + " " + cured_state, 5, 25, 0xFFFFFFFF, true);

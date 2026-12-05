@@ -39,7 +39,9 @@ public class DebugHUD {
         String heavy_protect_text = heavy_protect_text_translation.getString();
 
         int exposure_ticks = 0;
-        double exposure_seconds = Math.floor((double)exposure_ticks/20);
+        int value1 = exposure_ticks*100;
+        int value2 = value1 / 20;
+        double exposure_seconds = value2/100;
         String cured_state = "No";
         String light_protect = "No";
         String heavy_protect = "No";
@@ -49,7 +51,7 @@ public class DebugHUD {
             guiGraphics.drawString(mc.font, no_debug_advice, 5, 15, 0xFFFF0000, true);
         }
         else {
-            guiGraphics.fill(3,3,180,48,0x88000000);
+            guiGraphics.fill(3,3,180,54,0x88000000);
             guiGraphics.drawString(mc.font, exposure_ticks_text + " " + exposure_ticks, 5, 5, 0xFFFFFFFF, true);
             guiGraphics.drawString(mc.font, exposure_seconds_text + " " + exposure_seconds, 5, 15, 0xFFFFFFFF, true);
             guiGraphics.drawString(mc.font, cured_state_text + " " + cured_state, 5, 25, 0xFFFFFFFF, true);

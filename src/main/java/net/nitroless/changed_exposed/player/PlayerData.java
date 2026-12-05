@@ -6,6 +6,7 @@ import net.minecraftforge.common.util.INBTSerializable;
 public class PlayerData implements IPlayerData, INBTSerializable<CompoundTag> {
     private int exposure;
     private int exposurePrev;
+    private int regression;
     private boolean isCured;
 
     @Override
@@ -14,6 +15,8 @@ public class PlayerData implements IPlayerData, INBTSerializable<CompoundTag> {
     public int getExposurePrev() {return exposurePrev;}
     @Override
     public int getExposure() {return exposure;}
+    @Override
+    public int getRegression() {return regression;}
 
     @Override
     public void setCuredState(boolean isCured) {this.isCured = isCured;}
@@ -21,6 +24,8 @@ public class PlayerData implements IPlayerData, INBTSerializable<CompoundTag> {
     public void setExposurePrev(int exposurePrev) {this.exposurePrev = exposurePrev;}
     @Override
     public void setExposure(int exposure) {this.exposure = exposure;}
+    @Override
+    public void setRegression(int regression) {this.regression = regression;}
 
 
     @Override

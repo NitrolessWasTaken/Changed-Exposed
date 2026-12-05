@@ -108,9 +108,11 @@ public class ChangedExposed {
                 event.getOriginal().getCapability(PlayerDataProvider.PLAYER_DATA).ifPresent(oldData -> {
                     event.getEntity().getCapability(PlayerDataProvider.PLAYER_DATA).ifPresent(newData -> {
                         newData.setCuredState(oldData.getCuredState());
-                        // not yet sure if i want to copy exposure over
-                        // newData.setExposure(oldData.getExposure());
-                        // newData.setExposurePrev(oldData.getExposurePrev());
+                        if (!ChangedExposedConfig.PALE_CLEAR_ON_DEATH.get()) {
+                            // coulda put it in one line but ew
+                            final int amount = (int)(ChangedExposedConfig.PALE_REGRESS_ON_DEATH_AMOUNT.get()*20);
+                            newData.setExposure(oldData.getExposure() - amount);
+                        }
                     });
                 });
             }

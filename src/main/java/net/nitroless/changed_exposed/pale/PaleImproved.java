@@ -10,9 +10,10 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.nitroless.changed_exposed.ChangedExposedConfig;
+import net.nitroless.changed_exposed.pale.util.ProximityChecks;
 import net.nitroless.changed_exposed.player.IPlayerData;
 import net.nitroless.changed_exposed.player.PlayerDataProvider;
-import net.nitroless.changed_exposed.util.EquipmentChecks;
+import net.nitroless.changed_exposed.pale.util.EquipmentChecks;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -26,8 +27,57 @@ public class PaleImproved {
     }
 
     public static int getPreviousExposure(Player player) {
-        return player.getCapability(PlayerDataProvider.PLAYER_DATA).map(IPlayerData::getExposurePrev).orElseGet(() -> getExposure(player));
+        return player.getCapability(PlayerDataProvider.PLAYER_DATA).map(IPlayerData::getExposurePrev).orElse(0);
     }
+
+    public static int getRegression(Player player) {
+        return player.getCapability(PlayerDataProvider.PLAYER_DATA).map(IPlayerData::getRegression).orElse(0);
+    }
+
+    public static boolean getCuredState(Player player) {
+        return player.getCapability(PlayerDataProvider.PLAYER_DATA).map(IPlayerData::getCuredState).orElse(false);
+    }
+
+    public static void setExposure(Player player, int amount) {
+        player.getCapability(PlayerDataProvider.PLAYER_DATA).ifPresent(exposure -> {
+            exposure.setExposure(amount);
+        });
+    }
+
+    public static void setPreviousExposure(Player player, int amount) {
+        player.getCapability(PlayerDataProvider.PLAYER_DATA).ifPresent(exposurePrev -> {
+            exposurePrev.setExposurePrev(amount);
+        });
+    }
+
+    public static void setRegression(Player player, int amount) {
+        player.getCapability(PlayerDataProvider.PLAYER_DATA).ifPresent(regression -> {
+            regression.setRegression(amount);
+        });
+    }
+
+    public static void setCuredState(Player player, boolean result) {
+        player.getCapability(PlayerDataProvider.PLAYER_DATA).ifPresent(curedState -> {
+            curedState.setCuredState(result);
+        });
+    }
+
+    // now the fun part
+
+    public static void tickRegression(Player player) {
+        player.getCapability(PlayerDataProvider.PLAYER_DATA).ifPresent(regression -> {
+            if (getRegression(player) > 0) {
+                // unnecesarry variables but it makes things more readable
+                final int regressionRegression = regression.getRegression();
+                final int exposureRegression = regression.getExposure();
+                regression.setRegression(regressionRegression - 1);
+                regression.setExposure(exposureRegression - 1);
+            }});
+    }
+
+    public static void curePale(Player player) {setCuredState(player, true);}
+
+    public static void uncurePale(Player player) {setCuredState(player, false);}
 
     public static boolean tryCurePale(Player player) {
         boolean result = false;
@@ -36,76 +86,84 @@ public class PaleImproved {
 
         if (roll < chance) {
             result = true;
-            adminCurePale(player);
+            curePale(player);
         }
-
         return result;
     }
 
-    public static void adminCurePale(Player player) {
-        Pale.setPaleExposure(player, 0);
-        // TODO: somehow attach isCured to player and set to true
-    }
+    // not sure if i should do it like this yet
+    public static void checkAndTryToSendStatusMessage(Player player, int currentExposure, int previousExposure) {}
 
     public static void tickPaleButAwesome(Player player) {
-        // TODO: replace isCured method because its stupid
-        if (net.ltxprogrammer.changed.process.Pale.isCured(player))
+        if (isCured(player))
             return;
         if (!player.level().getGameRules().getBoolean(ChangedGameRules.RULE_DO_PALE))
             return;
         if (player.isCreative() || player.isSpectator())
             return;
 
-        // TODO: review
-        int exposure = getPaleExposure(player);
         final boolean isTransfurred = ProcessTransfur.isPlayerTransfurred(player);
         final boolean isLightProtected = EquipmentChecks.isLightPaleProtected(player);
         final boolean isHeavyProtected = EquipmentChecks.isHeavyPaleProtected(player);
 
-        int PALE_INFECTED_THRESHOLD = (int)(ChangedExposedConfig.PALE_INFECTED_THRESHOLD.get()*20);
-        int PALE_STAGE1_THRESHOLD = (int)(ChangedExposedConfig.PALE_STAGE1_THRESHOLD.get()*20) + PALE_INFECTED_THRESHOLD;
-        int PALE_STAGE2_THRESHOLD = (int)(ChangedExposedConfig.PALE_STAGE2_THRESHOLD.get()*20) + PALE_STAGE1_THRESHOLD;
-        int PALE_STAGE3_THRESHOLD = (int)(ChangedExposedConfig.PALE_STAGE3_THRESHOLD.get()*20) + PALE_STAGE2_THRESHOLD;
-        int PALE_TERMINAL_THRESHOLD = (int)(ChangedExposedConfig.PALE_TERMINAL_THRESHOLD.get()*20) + PALE_STAGE3_THRESHOLD;
+        int lightEntityExposureAmount = ProximityChecks.entityProximityLightExposureAmount(player);
+        int heavyEntityExposureAmount = ProximityChecks.entityProximityHeavyExposureAmount(player);
+        int playerExposureAmount;
 
-        int PALE_STAGE1_DMG_INTERVAL = (int)(ChangedExposedConfig.PALE_STAGE1_DMG_TIMER.get()*20);
-        int PALE_STAGE2_DMG_INTERVAL = (int)(ChangedExposedConfig.PALE_STAGE2_DMG_TIMER.get()*20);
-        int PALE_STAGE3_DMG_INTERVAL = (int)(ChangedExposedConfig.PALE_STAGE3_DMG_TIMER.get()*20);
-        int PALE_TERMINAL_DMG_INTERVAL = (int)(ChangedExposedConfig.PALE_TERMINAL_DMG_TIMER.get()*20);
+        final int PALE_INFECTED_THRESHOLD = (int)(ChangedExposedConfig.PALE_INFECTED_THRESHOLD.get()*20);
+        final int PALE_STAGE1_THRESHOLD = (int)(ChangedExposedConfig.PALE_STAGE1_THRESHOLD.get()*20) + PALE_INFECTED_THRESHOLD;
+        final int PALE_STAGE2_THRESHOLD = (int)(ChangedExposedConfig.PALE_STAGE2_THRESHOLD.get()*20) + PALE_STAGE1_THRESHOLD;
+        final int PALE_STAGE3_THRESHOLD = (int)(ChangedExposedConfig.PALE_STAGE3_THRESHOLD.get()*20) + PALE_STAGE2_THRESHOLD;
+        final int PALE_TERMINAL_THRESHOLD = (int)(ChangedExposedConfig.PALE_TERMINAL_THRESHOLD.get()*20) + PALE_STAGE3_THRESHOLD;
+
+        final int PALE_STAGE1_DMG_INTERVAL = (int)(ChangedExposedConfig.PALE_STAGE1_DMG_TIMER.get()*20);
+        final int PALE_STAGE2_DMG_INTERVAL = (int)(ChangedExposedConfig.PALE_STAGE2_DMG_TIMER.get()*20);
+        final int PALE_STAGE3_DMG_INTERVAL = (int)(ChangedExposedConfig.PALE_STAGE3_DMG_TIMER.get()*20);
+        final int PALE_TERMINAL_DMG_INTERVAL = (int)(ChangedExposedConfig.PALE_TERMINAL_DMG_TIMER.get()*20);
+
+        // i dont trust that there is no warning for slapping an integer into a float variable
+        // im probably just schizo and java is smart tho
+        final float PALE_STAGE1_DMG_AMOUNT = (float)ChangedExposedConfig.PALE_STAGE1_DMG.get();
+        final float PALE_STAGE2_DMG_AMOUNT = (float)ChangedExposedConfig.PALE_STAGE2_DMG.get();
+        final float PALE_STAGE3_DMG_AMOUNT = (float)ChangedExposedConfig.PALE_STAGE3_DMG.get();
+        final float PALE_TERMINAL_DMG_AMOUNT = (float)ChangedExposedConfig.PALE_TERMINAL_DMG.get();
 
         AtomicInteger localExposure = new AtomicInteger(0);
 
-        // TODO: rewrite this mess
-        // good luck future me
-        player.level().getEntitiesOfClass(LivingEntity.class, new AABB(player.blockPosition()).inflate(2.5)).forEach(livingEntity -> {
-            if (player == livingEntity) return;
+        // doing this early to save the last value
+        // really hoping this works how i think it does
+        setPreviousExposure(player, getExposure(player));
 
-            // i'm gonna have to rewrite this whole thing i think 🥀🥀🥀🥀
-            if (livingEntity.getType().is(ChangedTags.EntityTypes.PALE_SMALL_EXPOSURE) && net.ltxprogrammer.changed.process.Pale.getPaleExposure(player) < 11800)
-                localExposure.addAndGet(isHeavyProtected || isLightProtected ? 0 : 1);
-            else if (livingEntity.getType().is(ChangedTags.EntityTypes.PALE_LARGE_EXPOSURE)) {
+        player.level().getEntitiesOfClass(Player.class, new AABB(player.blockPosition()).inflate(2.5)).forEach(thatPlayer -> {
+            if (player == thatPlayer) return;
+            if (thatPlayer.isCreative() || thatPlayer.isSpectator()) return;
+
+            // this part is unnecessary rn but ill keep it for now for later logic
+//            if (livingEntity.getType().is(ChangedTags.EntityTypes.PALE_SMALL_EXPOSURE) && Pale.getPaleExposure(player) < 11800)
+//                localExposure.addAndGet(isHeavyProtected || isLightProtected ? 0 : 1);
+//            else if (livingEntity.getType().is(ChangedTags.EntityTypes.PALE_LARGE_EXPOSURE)) {
+//                if (!isLightProtected && !isHeavyProtected)
+//                    localExposure.addAndGet(2);
+//                else if (Pale.getPaleExposure(player) < 11800) {// gas mask prevents threshold cross
+//                    localExposure.addAndGet(1);
+//                }
+//            }
+            int otherExposure = Pale.getPaleExposure(thatPlayer);
+            if (otherExposure < PALE_INFECTED_THRESHOLD)
+                return;
+            if (otherExposure >= PALE_STAGE1_THRESHOLD) {
                 if (!isLightProtected && !isHeavyProtected)
-                    localExposure.addAndGet(2);
-                else if ((isHeavyProtected || isLightProtected) && net.ltxprogrammer.changed.process.Pale.getPaleExposure(player) < 11800) {// gas mask prevents threshold cross
                     localExposure.addAndGet(1);
-                }
+                else if (getPaleExposure(player) < PALE_INFECTED_THRESHOLD - 200) // gas mask prevents threshold cross
+                    localExposure.addAndGet(1);
             }
-            else if (livingEntity instanceof Player otherPlayer) {
-                int otherExposure = net.ltxprogrammer.changed.process.Pale.getPaleExposure(otherPlayer);
-                if (otherExposure < PALE_INFECTED_THRESHOLD)
-                    return;
-                if (otherExposure >= PALE_STAGE1_THRESHOLD) {
-                    if (!isLightProtected && !isHeavyProtected)
-                        localExposure.addAndGet(1);
-                    else if ((isLightProtected || isHeavyProtected) && net.ltxprogrammer.changed.process.Pale.getPaleExposure(player) < 11800) // gas mask prevents threshold cross
-                        localExposure.addAndGet(1);
-                }
-                if (otherExposure >= PALE_STAGE2_THRESHOLD) {}
+            if (otherExposure >= PALE_STAGE2_THRESHOLD)
                 localExposure.addAndGet(1);
-                if (otherExposure >= PALE_STAGE3_THRESHOLD) {}
+            if (otherExposure >= PALE_STAGE3_THRESHOLD)
                 localExposure.addAndGet(1);
-            }
         });
+
+        int exposure = getPaleExposure(player);
 
         exposure += localExposure.getAcquire();
         if (exposure > 0 && isTransfurred)
@@ -120,30 +178,30 @@ public class PaleImproved {
             return;
 
         // TODO: implement damage config values + review
-        // (it should mostly be fine because its just copy pasted code from changed mod)
         // VVV effects VVV
         if (exposure >= PALE_STAGE1_THRESHOLD && exposure < PALE_STAGE2_THRESHOLD) {
             if (exposure % PALE_STAGE1_DMG_INTERVAL < 5) { // 1 Heart per 5 minutes
-                player.hurt(ChangedDamageSources.PALE.source(player.level().registryAccess()), 2f);
+                player.hurt(ChangedDamageSources.PALE.source(player.level().registryAccess()), PALE_STAGE1_DMG_AMOUNT);
             }
         } else if (exposure >= PALE_STAGE2_THRESHOLD && exposure < PALE_STAGE3_THRESHOLD) {
             if (exposure % PALE_STAGE2_DMG_INTERVAL < 5) { // 1 Heart per 2.5 minutes
-                player.hurt(ChangedDamageSources.PALE.source(player.level().registryAccess()), 2f);
+                player.hurt(ChangedDamageSources.PALE.source(player.level().registryAccess()), PALE_STAGE2_DMG_AMOUNT);
             }
         } else if (exposure >= PALE_STAGE3_THRESHOLD && exposure < PALE_TERMINAL_THRESHOLD) {
             if (exposure % PALE_STAGE3_DMG_INTERVAL < 5) { // 1 Heart per 1 minute
-                player.hurt(ChangedDamageSources.PALE.source(player.level().registryAccess()), 2f);
+                player.hurt(ChangedDamageSources.PALE.source(player.level().registryAccess()), PALE_STAGE3_DMG_AMOUNT);
             }
         } else if (exposure >= PALE_TERMINAL_THRESHOLD) {
             if (exposure % PALE_TERMINAL_DMG_INTERVAL < 5) { // 1 Heart per 10 seconds
-                player.hurt(ChangedDamageSources.PALE.source(player.level().registryAccess()), 2f);
+                player.hurt(ChangedDamageSources.PALE.source(player.level().registryAccess()), PALE_TERMINAL_DMG_AMOUNT);
             }
         }
 
         if (ChangedExposedConfig.DEBUG.get()) {
             if (isCured(player))
                 player.displayClientMessage(Component.translatable("changed_exposed.debug.cured"), true);
-            player.displayClientMessage(Component.literal(String.valueOf(exposure)), true);
+            else
+                player.displayClientMessage(Component.literal(String.valueOf(exposure)), true);
         }
     }
 }

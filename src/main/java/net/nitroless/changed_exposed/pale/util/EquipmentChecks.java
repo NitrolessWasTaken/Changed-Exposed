@@ -1,4 +1,4 @@
-package net.nitroless.changed_exposed.util;
+package net.nitroless.changed_exposed.pale.util;
 
 import net.ltxprogrammer.changed.data.AccessorySlots;
 import net.minecraft.world.entity.EquipmentSlot;

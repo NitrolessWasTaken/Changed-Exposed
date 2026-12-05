@@ -9,7 +9,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.nitroless.changed_exposed.ChangedExposed;
 import net.nitroless.changed_exposed.ChangedExposedConfig;
-import net.nitroless.changed_exposed.util.EquipmentChecks;
+import net.nitroless.changed_exposed.pale.util.EquipmentChecks;
 
 import static net.ltxprogrammer.changed.process.Pale.*;
 import static net.minecraft.commands.Commands.*;

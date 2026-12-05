@@ -31,8 +31,9 @@ public class ChangedExposedConfig
     public static final ForgeConfigSpec.IntValue PALE_TERMINAL_DMG;
 
     public static final ForgeConfigSpec.DoubleValue PALE_EFFECTIVITY_RANGE;
-
     public static final ForgeConfigSpec.IntValue PALE_CURE_CHANCE;
+    public static final ForgeConfigSpec.BooleanValue PALE_CLEAR_ON_DEATH;
+    public static final ForgeConfigSpec.DoubleValue PALE_REGRESS_ON_DEATH_AMOUNT;
 
     public static final ForgeConfigSpec.BooleanValue NERF_LATEX;
 
@@ -72,7 +73,7 @@ public class ChangedExposedConfig
                 .comment("How frequently you should take damage at stage 3, measured in seconds.")
                 .defineInRange("paleStage3DamageTimer",20.0,0.0,600.0);
         PALE_TERMINAL_DMG_TIMER = BUILDER
-                .comment("How frequently you should take damage at terminal stage,  measured in seconds.")
+                .comment("How frequently you should take damage at terminal stage, measured in seconds.")
                 .defineInRange("paleTerminalDamageTimer",5.0,0.0,600.0);
         BUILDER.pop();
 
@@ -94,10 +95,15 @@ public class ChangedExposedConfig
         PALE_EFFECTIVITY_RANGE = BUILDER
                 .comment("The range at which Pale transmits, in blocks. Accepts fractions.")
                 .defineInRange("paleEffectiveRange", 3.0, 0.0, 10.0);
-
         PALE_CURE_CHANCE = BUILDER
-                .comment("The chance for the imperfect cure to work. (Currently does nothing.)")
+                .comment("The chance for the imperfect cure to work. (WIP)")
                 .defineInRange("paleImperfectCureChance", 30, 0, 100);
+        PALE_CLEAR_ON_DEATH = BUILDER
+                .comment("Whether Pale progress should reset on death.")
+                .define("paleResetOnDeath", true);
+        PALE_REGRESS_ON_DEATH_AMOUNT = BUILDER
+                .comment("How much should Pale regress on death. \"paleResetOnDeath\" must be set to false. (WIP)")
+                .defineInRange("paleRegressAmount", 60.0, 0.0, 115200.0);
 
         BUILDER.pop();
         // exited pale category, we are on top level

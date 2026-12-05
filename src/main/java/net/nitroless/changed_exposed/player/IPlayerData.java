@@ -9,4 +9,7 @@ public interface IPlayerData {
 
     int getExposurePrev();
     void setExposurePrev(int exposurePrev);
+
+    int getRegression();
+    void setRegression(int regression);
 }

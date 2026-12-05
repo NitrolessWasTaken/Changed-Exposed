@@ -7,9 +7,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.nitroless.changed_exposed.ChangedExposed;
-import net.nitroless.changed_exposed.ChangedExposedServerConfig;
-import net.nitroless.changed_exposed.pale.util.EquipmentChecks;
 
 import static net.ltxprogrammer.changed.process.Pale.*;
 import static net.minecraft.commands.Commands.*;
@@ -31,66 +28,6 @@ public class Commands {
                                         .translatable("changed_exposed.command.test"), true);
                                     return 1;
                         }))
-
-                        // dump a bunch of info during runtime :3
-                        // /changed_exposed dumpDebugInfo
-                        .then(literal("dumpDebugInfo")
-                                .requires(player -> player.hasPermission(2))
-                                .executes(context -> {
-                                    var executor = context.getSource();
-
-                                    // only works if debug mode is enabled
-                                    // this is because it it shows some gameplay critical information
-                                    if (ChangedExposedServerConfig.DEBUG.get()) {
-                                        if (executor.getPlayer() == null) {
-                                            executor.sendFailure(Component.translatable("changed_exposed.command.dumpDebugInfo.invalid"));
-                                            return 0;
-                                        }
-
-                                        executor.sendSystemMessage(Component
-                                                .translatable("changed_exposed.command.dumpDebugInfo.dumping"));
-
-                                        String cureState;
-                                        String wearingLightProtect;
-                                        String wearingHeavyProtect;
-                                        int exposureTicks = getPaleExposure(executor.getPlayer());
-                                        double exposureSeconds = (double)exposureTicks/20;
-
-                                        if (isCured(executor.getPlayer()))
-                                            cureState = "Cured";
-                                        else cureState = "Not cured";
-
-                                        if (EquipmentChecks.isLightPaleProtected(executor.getPlayer()))
-                                            wearingLightProtect = "Yes";
-                                        else wearingLightProtect = "No";
-
-                                        if (EquipmentChecks.isHeavyPaleProtected(executor.getPlayer()))
-                                            wearingHeavyProtect = "Yes";
-                                        else wearingHeavyProtect = "No";
-
-                                        ChangedExposed.LOGGER.info("Player exposure value (ticks): " + exposureTicks);
-                                        ChangedExposed.LOGGER.info("Player exposure value (seconds): " + exposureSeconds);
-                                        ChangedExposed.LOGGER.info("Player cure state: " + cureState);
-                                        ChangedExposed.LOGGER.info("Player wearing light Pale protection equipment: " + wearingLightProtect);
-                                        ChangedExposed.LOGGER.info("Player wearing heavy Pale protection equipment: " + wearingHeavyProtect);
-                                        if (exposureTicks < 0)
-                                            ChangedExposed.LOGGER.info("NOTE: Negative values in the timer are intended.");
-                                        if (cureState.contentEquals(null) || wearingLightProtect.contentEquals(null) || wearingHeavyProtect.contentEquals(null))
-                                            // this is probably impossible but yknow
-                                            ChangedExposed.LOGGER.error("Failed to gather some values. This is REALLY bad.");
-                                        executor.sendSuccess(() -> Component
-                                                .translatable("changed_exposed.command.dumpDebugInfo.finished"), false);
-                                        return 1;
-                                    }
-
-                                    // return error if debug is not enabled lmao
-                                    else {
-                                        executor.sendFailure(Component
-                                                .translatable("changed_exposed.command.dumpDebugInfo.noDebug1").append(Component
-                                                .translatable("changed_exposed.command.dumpDebugInfo.noDebug2")));
-                                        return 0;
-                                    }
-                                }))
 
                         // register setPaleExposure
                         // /changed_exposed setPaleExposure

@@ -46,7 +46,7 @@ public class DebugHUD {
 
         if (!ChangedExposedServerConfig.DEBUG.get()) {
             guiGraphics.drawString(mc.font, no_debug, 5, 5, 0xFFFF0000, true);
-            guiGraphics.drawString(mc.font, no_debug_advice, 5, 5, 0xFFFF0000, true);
+            guiGraphics.drawString(mc.font, no_debug_advice, 5, 15, 0xFFFF0000, true);
         }
         else {
             guiGraphics.fill(3,3,180,48,0x88000000);

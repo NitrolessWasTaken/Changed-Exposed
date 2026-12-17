@@ -1,9 +1,8 @@
 package net.nitroless.changed_exposed.player;
 
-public interface IPlayerData {
-    boolean getCuredState();
-    void setCuredState(boolean isCured);
+import net.minecraft.server.level.ServerPlayer;
 
+public interface IPlayerData {
     int getExposure();
     void setExposure(int exposure);
 
@@ -12,4 +11,13 @@ public interface IPlayerData {
 
     int getRegression();
     void setRegression(int regression);
+
+    boolean getCuredState();
+    void setCuredState(boolean isCured);
+
+    boolean getLightProtected();
+    void setLightProtected(boolean isLightProtected);
+
+    boolean getHeavyProtected();
+    void setHeavyProtected(boolean isHeavyProtected);
 }

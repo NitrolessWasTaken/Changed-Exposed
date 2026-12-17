@@ -5,9 +5,10 @@
   "changed_exposed.debug.cured": "Cured",
   "changed_exposed.debug.hud.no_debug": "Debug mode not enabled on the server.",
   "changed_exposed.debug.hud.no_debug_advice": "Set \"debug_hud\" to false in changed_exposed-client.toml to remove this message.",
-  "changed_exposed.debug.hud.exposure_ticks": "Pale exposure (ticks):",
-  "changed_exposed.debug.hud.exposure_seconds": "Pale exposure (seconds):",
+  "changed_exposed.debug.hud.exposure_ticks": "Pale exposure:",
+  "changed_exposed.debug.hud.regression_ticks": "Pale regression:",
   "changed_exposed.debug.hud.cured_state": "Cured state:",
   "changed_exposed.debug.hud.light_protected": "Light protected:",
-  "changed_exposed.debug.hud.heavy_protected": "Heavy protected:"
+  "changed_exposed.debug.hud.heavy_protected": "Heavy protected:",
+  "changed_exposed.debug.hud.regression_state": "Regressing:"
 }

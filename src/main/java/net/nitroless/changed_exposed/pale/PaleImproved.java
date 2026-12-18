@@ -33,20 +33,25 @@ public class PaleImproved {
             }});
     }
 
-    public static void curePale(Player player) {PlayerDataUtil.setCuredState(player, true);}
+    public static void curePale(Player player) {
+        PlayerDataUtil.setCuredState(player, true);
+        PlayerDataUtil.setExposure(player, -1);
+    }
 
-    public static void uncurePale(Player player) {PlayerDataUtil.setCuredState(player, false);}
+    public static void uncurePale(Player player) {
+        PlayerDataUtil.setCuredState(player, false);
+        PlayerDataUtil.setExposure(player, 0);
+    }
 
     public static boolean tryCurePale(Player player) {
-        boolean result = false;
         int chance = ChangedExposedServerConfig.PALE_CURE_CHANCE.get();
         int roll = Math.toIntExact(Math.round(Math.random() * 100));
 
         if (roll < chance) {
-            result = true;
             curePale(player);
+            return true;
         }
-        return result;
+        return false;
     }
 
     // not sure if i should do it like this yet
@@ -150,6 +155,9 @@ public class PaleImproved {
             exposure--;
             regression--;
         }
+
+        if (exposure < 0)
+            exposure = 0;
 
         PlayerDataUtil.setRegression(player, regression);
         PlayerDataUtil.setExposure(player, exposure);

@@ -31,9 +31,9 @@ public class SyncDebugBools {
     public boolean handle(Supplier<NetworkEvent.Context> supplier) {
         NetworkEvent.Context context = supplier.get();
         context.enqueueWork(() -> {
-            DebugDataHolder.setCured(this.cured_state);
-            DebugDataHolder.setLightProtected(this.light_protected);
-            DebugDataHolder.setHeavyProtected(this.heavy_protected);
+            DebugDataClientHolder.setCured(this.cured_state);
+            DebugDataClientHolder.setLightProtected(this.light_protected);
+            DebugDataClientHolder.setHeavyProtected(this.heavy_protected);
         });
         context.setPacketHandled(true);
         return true;

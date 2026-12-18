@@ -1,6 +1,5 @@
 package net.nitroless.changed_exposed;
 
-import com.google.common.eventbus.Subscribe;
 import com.mojang.logging.LogUtils;
 import net.ltxprogrammer.changed.Changed;
 import net.minecraft.core.registries.Registries;
@@ -28,15 +27,16 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
-import net.minecraftforge.fml.event.config.ModConfigEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
+import net.nitroless.changed_exposed.network.DebugNetworkChannel;
 import net.nitroless.changed_exposed.player.IPlayerData;
 import net.nitroless.changed_exposed.player.PlayerDataProvider;
+import net.nitroless.changed_exposed.player.PlayerDataUtil;
 import org.slf4j.Logger;
 
 // The value here should match an entry in the META-INF/mods.toml file
@@ -84,6 +84,7 @@ public class ChangedExposed {
         // Some common setup code
         LOGGER.info("wee are loading");
         Changed.LOGGER.info("(changed_exposed) hello changed mod");
+        event.enqueueWork(DebugNetworkChannel::register);
     }
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == ChangedExposed.EXPOSED.getKey()) event.accept(EXAMPLE_BLOCK_ITEM);
@@ -143,6 +144,14 @@ public class ChangedExposed {
                         }
                     });
                 });
+            }
+        }
+
+        @SubscribeEvent
+        public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+            if (event.getEntity() instanceof ServerPlayer serverPlayer) {
+                PlayerDataUtil.syncIntegers(serverPlayer);
+                PlayerDataUtil.syncBooleans(serverPlayer);
             }
         }
     }

@@ -1,6 +1,6 @@
 package net.nitroless.changed_exposed.network;
 
-public class DebugDataHolder {
+public class DebugDataClientHolder {
     private static int exposure;
     private static int regression;
     private static boolean cured_state;
@@ -8,23 +8,23 @@ public class DebugDataHolder {
     private static boolean heavy_protected;
 
     public static void setExposure(int exp) {
-        DebugDataHolder.exposure = exp;
+        DebugDataClientHolder.exposure = exp;
     }
 
     public static void setRegression(int reg) {
-        DebugDataHolder.regression = reg;
+        DebugDataClientHolder.regression = reg;
     }
 
     public static void setCured(boolean cured) {
-        DebugDataHolder.cured_state = cured;
+        DebugDataClientHolder.cured_state = cured;
     }
 
     public static void setLightProtected(boolean light) {
-        DebugDataHolder.light_protected = light;
+        DebugDataClientHolder.light_protected = light;
     }
 
     public static void setHeavyProtected(boolean heavy) {
-        DebugDataHolder.heavy_protected = heavy;
+        DebugDataClientHolder.heavy_protected = heavy;
     }
 
     public static int getExposure() {

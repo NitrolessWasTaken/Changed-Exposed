@@ -27,8 +27,8 @@ public class SyncDebugNumbers {
     public boolean handle(Supplier<NetworkEvent.Context> supplier) {
         NetworkEvent.Context context = supplier.get();
         context.enqueueWork(() -> {
-            DebugDataHolder.setExposure(this.exposure);
-            DebugDataHolder.setRegression(this.regression);
+            DebugDataClientHolder.setExposure(this.exposure);
+            DebugDataClientHolder.setRegression(this.regression);
         });
         context.setPacketHandled(true);
         return true;

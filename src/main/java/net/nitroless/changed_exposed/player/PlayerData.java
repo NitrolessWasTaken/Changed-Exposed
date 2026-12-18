@@ -1,11 +1,7 @@
 package net.nitroless.changed_exposed.player;
 
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.common.util.INBTSerializable;
-import net.nitroless.changed_exposed.network.NetworkChannel;
-import net.nitroless.changed_exposed.network.SyncDebugBools;
-import net.nitroless.changed_exposed.network.SyncDebugNumbers;
 
 public class PlayerData implements IPlayerData, INBTSerializable<CompoundTag> {
     private int exposure;

@@ -3,7 +3,7 @@ package net.nitroless.changed_exposed.player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.nitroless.changed_exposed.ChangedExposedServerConfig;
-import net.nitroless.changed_exposed.network.NetworkChannel;
+import net.nitroless.changed_exposed.network.DebugNetworkChannel;
 import net.nitroless.changed_exposed.network.SyncDebugBools;
 import net.nitroless.changed_exposed.network.SyncDebugNumbers;
 
@@ -28,11 +28,11 @@ public class PlayerDataUtil {
     }
 
     public static void syncIntegers(ServerPlayer player) {
-        NetworkChannel.sendToPlayer(new SyncDebugNumbers(getExposure(player), getRegression(player)), player);
+        DebugNetworkChannel.sendToPlayer(new SyncDebugNumbers(getExposure(player), getRegression(player)), player);
     }
 
     public static void syncBooleans(ServerPlayer player) {
-        NetworkChannel.sendToPlayer(new SyncDebugBools(getCuredState(player), getLightProtection(player), getHeavyProtection(player)), player);
+        DebugNetworkChannel.sendToPlayer(new SyncDebugBools(getCuredState(player), getLightProtection(player), getHeavyProtection(player)), player);
     }
 
     public static void setExposure(Player player, int amount) {

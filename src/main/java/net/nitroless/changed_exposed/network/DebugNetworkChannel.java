@@ -8,9 +8,9 @@ import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
 import net.nitroless.changed_exposed.ChangedExposed;
 
-public class NetworkChannel {
+public class DebugNetworkChannel {
     public static final SimpleChannel INSTANCE = NetworkRegistry.newSimpleChannel(
-            new ResourceLocation(ChangedExposed.MODID, "main"), () -> "1", "1"::equals, "1"::equals
+            new ResourceLocation(ChangedExposed.MODID, "debug"), () -> "1", "1"::equals, "1"::equals
     );
 
     private static int id = 0;
@@ -29,7 +29,7 @@ public class NetworkChannel {
                 .consumerMainThread(SyncDebugNumbers::handle)
                 .add();
 
-        INSTANCE.messageBuilder(SyncDebugBools.class, getId(), NetworkDirection.PLAY_TO_SERVER)
+        INSTANCE.messageBuilder(SyncDebugBools.class, getId(), NetworkDirection.PLAY_TO_CLIENT)
                 .decoder(SyncDebugBools::new)
                 .encoder(SyncDebugBools::toBytes)
                 .consumerMainThread(SyncDebugBools::handle)

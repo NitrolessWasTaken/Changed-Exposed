@@ -1,4 +1,4 @@
-package net.nitroless.changed_exposed.mixin.changed;
+package net.nitroless.changed_exposed.mixin.changed.nerfs;
 
 import net.ltxprogrammer.changed.entity.AttributePresets;
 import net.minecraft.world.entity.ai.attributes.AttributeMap;

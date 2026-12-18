@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class CommandPaleMixin {
     @Inject(method = "registerCommands", at = @At("HEAD"), remap = false, cancellable = true)
     private static void registerCommandsMixin(RegisterCommandsEvent event, CallbackInfo ci) {
-        // we use our own commands over at ExposedCommands.class
+        // cancel the registry of this command because we use our own
         ci.cancel();
     }
 }

@@ -5,6 +5,10 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.nitroless.changed_exposed.ChangedExposedServerConfig;
+import net.nitroless.changed_exposed.player.PlayerDataUtil;
+
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.IntSupplier;
 
 public class ProximityChecks {
     public static double range = ChangedExposedServerConfig.PALE_EFFECTIVITY_RANGE.get();
@@ -22,11 +26,36 @@ public class ProximityChecks {
     // maybe if the bounding box was massive it would make a difference lmao
     // also im writing all this out because 1. im bored 2. im procrastinating 3. ill remember wtf is going on
     public static int entityProximityLightExposureAmount(Player player) {
-        return (int)player.level().getEntitiesOfClass(LivingEntity.class, new AABB(player.blockPosition()).inflate(ChangedExposedServerConfig.PALE_EFFECTIVITY_RANGE.get())).stream().filter(LivingEntity -> LivingEntity.getType().is(ChangedTags.EntityTypes.PALE_SMALL_EXPOSURE)).count();
+        return (int)player.level().getEntitiesOfClass(LivingEntity.class, new AABB(player.blockPosition()).inflate(range, range/2, range)).stream().filter(LivingEntity -> LivingEntity.getType().is(ChangedTags.EntityTypes.PALE_SMALL_EXPOSURE)).count();
     }
 
     public static int entityProximityHeavyExposureAmount(Player player) {
-        return (int)player.level().getEntitiesOfClass(LivingEntity.class, new AABB(player.blockPosition()).inflate(range, 4, range)).stream().filter(LivingEntity -> LivingEntity.getType().is(ChangedTags.EntityTypes.PALE_LARGE_EXPOSURE)).count();
+        return (int)player.level().getEntitiesOfClass(LivingEntity.class, new AABB(player.blockPosition()).inflate(range, range/2, range)).stream().filter(LivingEntity -> LivingEntity.getType().is(ChangedTags.EntityTypes.PALE_LARGE_EXPOSURE)).count();
+    }
+
+    public static int playerProximityExposureAmount(Player player) {
+        AtomicInteger amount = new AtomicInteger(0);
+        player.level().getEntitiesOfClass(Player.class, new AABB(player.blockPosition()).inflate(range, range/2, range)).forEach(thatPlayer -> {
+            if (player == thatPlayer) return;
+            if (thatPlayer.isCreative() || thatPlayer.isSpectator()) return;
+
+            int otherExposure = PlayerDataUtil.getExposure(thatPlayer);
+            if (otherExposure >= ChangedExposedServerConfig.PALE_STAGE1_THRESHOLD.get())
+                amount.addAndGet(1);
+            if (otherExposure >= ChangedExposedServerConfig.PALE_STAGE2_THRESHOLD.get())
+                amount.addAndGet(1);
+            if (otherExposure >= ChangedExposedServerConfig.PALE_STAGE3_THRESHOLD.get())
+                amount.addAndGet(1);
+            if (otherExposure >= ChangedExposedServerConfig.PALE_TERMINAL_THRESHOLD.get())
+                amount.addAndGet(1);
+
+            amount.addAndGet(EquipmentChecks.countLightPaleProtection(thatPlayer));
+            amount.addAndGet(EquipmentChecks.countHeavyPaleProtection(thatPlayer)*2);
+        });
+
+        if (amount.get() < 0)
+            return 0;
+        return amount.get();
     }
 
     // nvm ignore everything that was here

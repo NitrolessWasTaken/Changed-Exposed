@@ -1,14 +1,15 @@
-An addon mod for the [Changed Minecraft Mod](https://github.com/LtxProgrammer/Changed-Minecraft-Mod) centered around Pale and its effects with flexible configuration.
+An addon mod for the [Changed Minecraft Mod](https://github.com/LtxProgrammer/Changed-Minecraft-Mod) centered around expanding the underused Pale infection feature and its effects with flexible configuration.
 
 ### Planned features
-| Feature            | State |
+| Feature||
 | ------------------ | :----: |
 | Pale system rework |  🟨  |
 | Pale prevention equipment |  🟥  |
-| Pale centric Changed structures & facility rooms |  🟥  |
-| Equipment to create a cure |  🟥  |
+| Pale centric structures & facility room variations |  🟥  |
+| Various medicine and cure types|  🟥  |
+| Equipment to create medicine and cure |  🟥  |
 | Latex forms rebalance |  🟥  |
-| Support for various addons |  🟥  |
+| Support for addons |  🟥  |
 
 and probably more...
 

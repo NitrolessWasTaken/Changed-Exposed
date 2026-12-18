@@ -21,28 +21,14 @@ import static net.ltxprogrammer.changed.process.Pale.isCured;
 
 public class PaleImproved {
     // now the fun part
-
-    public static void tickRegression(Player player) {
-        player.getCapability(PlayerDataProvider.PLAYER_DATA).ifPresent(regression -> {
-            if (PlayerDataUtil.getRegression(player) > 0) {
-                // unnecesarry variables but it makes things more readable
-                final int regressionRegression = regression.getRegression();
-                final int exposureRegression = regression.getExposure();
-                regression.setRegression(regressionRegression - 1);
-                regression.setExposure(exposureRegression - 1);
-            }});
-    }
-
     public static void curePale(Player player) {
         PlayerDataUtil.setCuredState(player, true);
         PlayerDataUtil.setExposure(player, -1);
     }
-
     public static void uncurePale(Player player) {
         PlayerDataUtil.setCuredState(player, false);
         PlayerDataUtil.setExposure(player, 0);
     }
-
     public static boolean tryCurePale(Player player) {
         int chance = ChangedExposedServerConfig.PALE_CURE_CHANCE.get();
         int roll = Math.toIntExact(Math.round(Math.random() * 100));
@@ -56,6 +42,7 @@ public class PaleImproved {
 
     // not sure if i should do it like this yet
     // update: i have NO idea what i was trying to do here
+    // update again: i'll likely be using this to check when we crossed threshold boundaries and display messages
     public static void checkAndTryToSendStatusMessage(Player player, int currentExposure, int previousExposure) {}
 
     public static void tickPaleButAwesome(Player player) {
@@ -73,18 +60,20 @@ public class PaleImproved {
         // set up variables //
         // //////////////// //
         final boolean isTransfurred = ProcessTransfur.isPlayerTransfurred(player);
-        final boolean isLightProtected = EquipmentChecks.isLightPaleProtected(player);
-        final boolean isHeavyProtected = EquipmentChecks.isHeavyPaleProtected(player);
+        final int lightProtectionAmount = EquipmentChecks.countLightPaleProtection(player);
+        final int heavyProtectionAmount = EquipmentChecks.countHeavyPaleProtection(player);
 
         int lightEntityExposureAmount = ProximityChecks.entityProximityLightExposureAmount(player);
         int heavyEntityExposureAmount = ProximityChecks.entityProximityHeavyExposureAmount(player);
-        int playerExposureAmount;
+        int lightBlockExposureAmount; // TBA
+        int heavyBlockExposureAmount; // TBA
+        int playerExposureAmount = ProximityChecks.playerProximityExposureAmount(player);
 
         final int PALE_INFECTED_THRESHOLD = (int)(ChangedExposedServerConfig.PALE_INFECTED_THRESHOLD.get()*20);
-        final int PALE_STAGE1_THRESHOLD = (int)(ChangedExposedServerConfig.PALE_STAGE1_THRESHOLD.get()*20) + PALE_INFECTED_THRESHOLD;
-        final int PALE_STAGE2_THRESHOLD = (int)(ChangedExposedServerConfig.PALE_STAGE2_THRESHOLD.get()*20) + PALE_STAGE1_THRESHOLD;
-        final int PALE_STAGE3_THRESHOLD = (int)(ChangedExposedServerConfig.PALE_STAGE3_THRESHOLD.get()*20) + PALE_STAGE2_THRESHOLD;
-        final int PALE_TERMINAL_THRESHOLD = (int)(ChangedExposedServerConfig.PALE_TERMINAL_THRESHOLD.get()*20) + PALE_STAGE3_THRESHOLD;
+        final int PALE_STAGE1_THRESHOLD = (int)(ChangedExposedServerConfig.PALE_STAGE1_THRESHOLD.get()*20);
+        final int PALE_STAGE2_THRESHOLD = (int)(ChangedExposedServerConfig.PALE_STAGE2_THRESHOLD.get()*20);
+        final int PALE_STAGE3_THRESHOLD = (int)(ChangedExposedServerConfig.PALE_STAGE3_THRESHOLD.get()*20);
+        final int PALE_TERMINAL_THRESHOLD = (int)(ChangedExposedServerConfig.PALE_TERMINAL_THRESHOLD.get()*20);
 
         final int PALE_STAGE1_DMG_INTERVAL = (int)(ChangedExposedServerConfig.PALE_STAGE1_DMG_TIMER.get()*20);
         final int PALE_STAGE2_DMG_INTERVAL = (int)(ChangedExposedServerConfig.PALE_STAGE2_DMG_TIMER.get()*20);
@@ -98,47 +87,8 @@ public class PaleImproved {
         final float PALE_STAGE3_DMG_AMOUNT = (float) ChangedExposedServerConfig.PALE_STAGE3_DMG.get();
         final float PALE_TERMINAL_DMG_AMOUNT = (float) ChangedExposedServerConfig.PALE_TERMINAL_DMG.get();
 
-        AtomicInteger localExposure = new AtomicInteger(0);
-
-        // saving last value before calculating new one
-        // why? i dont remember
+        // dont forget that i need this for threshold crossing messages!!
         PlayerDataUtil.setPreviousExposure(player, PlayerDataUtil.getExposure(player));
-
-
-
-        // /////////////////////////////////////// //
-        // calculate exposure from nearby entities //
-        // /////////////////////////////////////// //
-        player.level().getEntitiesOfClass(Player.class, new AABB(player.blockPosition()).inflate(2.5)).forEach(thatPlayer -> {
-            if (player == thatPlayer) return;
-            if (thatPlayer.isCreative() || thatPlayer.isSpectator()) return;
-
-            // this part is unnecessary rn but ill keep it for now for later logic
-//            if (livingEntity.getType().is(ChangedTags.EntityTypes.PALE_SMALL_EXPOSURE) && Pale.getPaleExposure(player) < 11800)
-//                localExposure.addAndGet(isHeavyProtected || isLightProtected ? 0 : 1);
-//            else if (livingEntity.getType().is(ChangedTags.EntityTypes.PALE_LARGE_EXPOSURE)) {
-//                if (!isLightProtected && !isHeavyProtected)
-//                    localExposure.addAndGet(2);
-//                else if (Pale.getPaleExposure(player) < 11800) {// gas mask prevents threshold cross
-//                    localExposure.addAndGet(1);
-//                }
-//            }
-            int otherExposure = PlayerDataUtil.getExposure(thatPlayer);
-            if (otherExposure < PALE_INFECTED_THRESHOLD)
-                return;
-            if (otherExposure >= PALE_STAGE1_THRESHOLD) {
-                if (!isLightProtected && !isHeavyProtected)
-                    localExposure.addAndGet(1);
-                else if (PlayerDataUtil.getExposure(player) < PALE_INFECTED_THRESHOLD - 200) // gas mask prevents threshold cross
-                    localExposure.addAndGet(1);
-            }
-            if (otherExposure >= PALE_STAGE2_THRESHOLD)
-                localExposure.addAndGet(1);
-            if (otherExposure >= PALE_STAGE3_THRESHOLD)
-                localExposure.addAndGet(1);
-        });
-
-
 
         // /////////////// //
         // update exposure //
@@ -146,19 +96,25 @@ public class PaleImproved {
         int exposure = PlayerDataUtil.getExposure(player);
         int regression = PlayerDataUtil.getRegression(player);
 
-        exposure += localExposure.getAcquire();
-        if (exposure > 0 && isTransfurred)
+        if (exposure > 0 && isTransfurred) // decrease if transfurred
             exposure--;
-        if (exposure >= PALE_INFECTED_THRESHOLD && !isTransfurred && PlayerDataUtil.getRegression(player) == 0)
+        if (exposure >= PALE_INFECTED_THRESHOLD && !isTransfurred && regression == 0) // increase if infected and not regressing
             exposure++;
-        if (exposure > 0 && regression > 0) {
+        if (exposure > 0 && regression > 0) { // decrease if regressing
             exposure--;
             regression--;
         }
 
+        if (heavyProtectionAmount == 0)
+            exposure += lightEntityExposureAmount - lightProtectionAmount;
+        exposure += heavyEntityExposureAmount*2 - lightProtectionAmount - heavyProtectionAmount*2;
+
+
+        // jump back to zero in case we end up in the negatives before saving the values
         if (exposure < 0)
             exposure = 0;
-
+        if (regression < 0)
+            regression = 0;
         PlayerDataUtil.setRegression(player, regression);
         PlayerDataUtil.setExposure(player, exposure);
 

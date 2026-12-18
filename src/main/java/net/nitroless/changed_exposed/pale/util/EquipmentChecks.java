@@ -12,24 +12,30 @@ public class EquipmentChecks {
     // curios/accessories can fuck themselves lmao
     // changed mod provides its own method for checking equipment anyway
     // TODO: test this, i dont trust myself
-    public static boolean isLightPaleProtected(Player player) {
+    public static int countLightPaleProtection(Player player) {
+        int counter = 0;
         ItemStack helmet = player.getItemBySlot(EquipmentSlot.HEAD);
         ItemStack chestplate = player.getItemBySlot(EquipmentSlot.CHEST);
         ItemStack leggings = player.getItemBySlot(EquipmentSlot.LEGS);
         ItemStack boots = player.getItemBySlot(EquipmentSlot.FEET);
 
-        boolean isHeadWorn = helmet.is(ExposedTags.ItemTags.light_pale_protection);
-        boolean isChestWorn = chestplate.is(ExposedTags.ItemTags.light_pale_protection);
-        boolean isLegsWorn = leggings.is(ExposedTags.ItemTags.light_pale_protection);
-        boolean isBootsWorn = boots.is(ExposedTags.ItemTags.light_pale_protection);
+        if (helmet.is(ExposedTags.ItemTags.light_pale_protection))
+            counter++;
+        if (chestplate.is(ExposedTags.ItemTags.light_pale_protection))
+            counter++;
+        if (leggings.is(ExposedTags.ItemTags.light_pale_protection))
+            counter++;
+        if (boots.is(ExposedTags.ItemTags.light_pale_protection))
+            counter++;
 
-        // thanks ltxprogrammer, you program good, unlike me
+        // TODO: find a way to count instead of just check
         boolean accessories = AccessorySlots.isWearing(player, itemStack -> itemStack.is(ExposedTags.ItemTags.light_pale_protection));
 
-        return  isHeadWorn || isChestWorn || isLegsWorn|| isBootsWorn || accessories;
+        return  counter;
     }
 
-    public static boolean isHeavyPaleProtected(Player player) {
+    public static int countHeavyPaleProtection(Player player) {
+        int counter = 0;
         ItemStack helmet = player.getItemBySlot(EquipmentSlot.HEAD);
         ItemStack chestplate = player.getItemBySlot(EquipmentSlot.CHEST);
         ItemStack leggings = player.getItemBySlot(EquipmentSlot.LEGS);
@@ -42,6 +48,6 @@ public class EquipmentChecks {
 
         boolean accessories = AccessorySlots.isWearing(player, itemStack -> itemStack.is(ExposedTags.ItemTags.heavy_pale_protection));
 
-        return  isHeadWorn || isChestWorn || isLegsWorn|| isBootsWorn || accessories;
+        return  counter;
     }
 }

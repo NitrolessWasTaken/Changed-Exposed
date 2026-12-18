@@ -4,6 +4,9 @@ import net.ltxprogrammer.changed.Changed;
 import net.minecraft.network.chat.Component;
 import net.nitroless.changed_exposed.ChangedExposedServerConfig;
 
+// NOTE: this is data available to the client, networked from the server
+// not to be confused with PlayerDataUtil
+
 public class DebugDataClientHolder {
     private static int exposure;
     private static int regression;
@@ -11,44 +14,23 @@ public class DebugDataClientHolder {
     private static boolean light_protected;
     private static boolean heavy_protected;
 
-    public static void setExposure(int exp) {
-        DebugDataClientHolder.exposure = exp;
-    }
+    public static void setExposure(int exp) {DebugDataClientHolder.exposure = exp;}
+    public static void setRegression(int reg) {DebugDataClientHolder.regression = reg;}
+    public static void setCured(boolean cured) {DebugDataClientHolder.cured_state = cured;}
+    public static void setLightProtected(boolean light) {DebugDataClientHolder.light_protected = light;}
+    public static void setHeavyProtected(boolean heavy) {DebugDataClientHolder.heavy_protected = heavy;}
 
-    public static void setRegression(int reg) {
-        DebugDataClientHolder.regression = reg;
-    }
-
-    public static void setCured(boolean cured) {
-        DebugDataClientHolder.cured_state = cured;
-    }
-
-    public static void setLightProtected(boolean light) {
-        DebugDataClientHolder.light_protected = light;
-    }
-
-    public static void setHeavyProtected(boolean heavy) {
-        DebugDataClientHolder.heavy_protected = heavy;
-    }
-
-    public static int getExposure() {
-        return exposure;
-    }
-
-    public static int getRegression() {
-        return regression;
-    }
+    public static int getExposure() {return exposure;}
+    public static int getRegression() {return regression;}
 
     public static String getCuredState() {
         if  (cured_state) {return Component.translatable("changed_exposed.debug.hud.yes").getString();}
         return Component.translatable("changed_exposed.debug.hud.no").getString();
     }
-
     public static String getLightProtected() {
         if (light_protected) {return Component.translatable("changed_exposed.debug.hud.yes").getString();}
         return Component.translatable("changed_exposed.debug.hud.no").getString();
     }
-
     public static String getHeavyProtected() {
         if (heavy_protected) {return Component.translatable("changed_exposed.debug.hud.yes").getString();}
         return Component.translatable("changed_exposed.debug.hud.no").getString();
@@ -66,16 +48,11 @@ public class DebugDataClientHolder {
                 if (exposure > ChangedExposedServerConfig.PALE_STAGE2_THRESHOLD.get()*20) {
                     if (exposure > ChangedExposedServerConfig.PALE_STAGE3_THRESHOLD.get()*20) {
                        if (exposure > ChangedExposedServerConfig.PALE_TERMINAL_THRESHOLD.get()*20) {
-                           return Component.translatable("changed_exposed.debug.hud.pale_stage.stage_terminal").getString();
-                       }
-                       return Component.translatable("changed_exposed.debug.hud.pale_stage.stage_3").getString();
-                    }
-                    return Component.translatable("changed_exposed.debug.hud.pale_stage.stage_2").getString();
-                }
-                return Component.translatable("changed_exposed.debug.hud.pale_stage.stage_1").getString();
-            }
-            return Component.translatable("changed_exposed.debug.hud.pale_stage.infected").getString();
-        }
+                           return Component.translatable("changed_exposed.debug.hud.pale_stage.stage_terminal").getString();}
+                       return Component.translatable("changed_exposed.debug.hud.pale_stage.stage_3").getString();}
+                    return Component.translatable("changed_exposed.debug.hud.pale_stage.stage_2").getString();}
+                return Component.translatable("changed_exposed.debug.hud.pale_stage.stage_1").getString();}
+            return Component.translatable("changed_exposed.debug.hud.pale_stage.infected").getString();}
         return Component.translatable("changed_exposed.debug.hud.pale_stage.healthy").getString();
     }
 }

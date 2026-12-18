@@ -7,13 +7,19 @@ import net.minecraftforge.fml.common.Mod;
 public class ChangedExposedClientConfig {
     private static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
 
+    public static final ForgeConfigSpec.BooleanValue REDUCED_SCREEN_EFFECTS;
     public static final ForgeConfigSpec.BooleanValue DEBUG_HUD;
 
     static {
-        BUILDER.comment("Show the debug HUD.");
         BUILDER.comment("Server config value \"debug\" must be enabled.");
-        BUILDER.comment("Don't enable unless specifically asked.");
-        DEBUG_HUD = BUILDER.define("debug_hud", false);
+        DEBUG_HUD = BUILDER
+            .comment("Show the debug HUD.")
+            .comment("Server config value \"debug\" must be enabled.")
+            .define("debugHUD", false);
+
+        REDUCED_SCREEN_EFFECTS = BUILDER
+            .comment("Reduces the visual effects Pale causes. (WIP)")
+            .define("reducedScreenEffects", false);
     }
 
     static final ForgeConfigSpec SPEC = BUILDER.build();

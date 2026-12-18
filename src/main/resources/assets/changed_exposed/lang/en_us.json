@@ -24,6 +24,13 @@
   "changed_exposed.debug.hud.light_protected": "Light protected:",
   "changed_exposed.debug.hud.heavy_protected": "Heavy protected:",
   "changed_exposed.debug.hud.regression_state": "Regressing:",
+  "changed_exposed.debug.hud.pale_stage": "Pale stage:",
+  "changed_exposed.debug.hud.pale_stage.healthy": "Healthy",
+  "changed_exposed.debug.hud.pale_stage.infected": "Infected",
+  "changed_exposed.debug.hud.pale_stage.stage_1": "Stage 1",
+  "changed_exposed.debug.hud.pale_stage.stage_2": "Stage 2",
+  "changed_exposed.debug.hud.pale_stage.stage_3": "Stage 3",
+  "changed_exposed.debug.hud.pale_stage.stage_terminal": "Terminal",
   "changed_exposed.debug.hud.yes": "Yes",
   "changed_exposed.debug.hud.no": "No"
 }

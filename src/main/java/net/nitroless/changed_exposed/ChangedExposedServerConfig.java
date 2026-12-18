@@ -44,19 +44,19 @@ public class ChangedExposedServerConfig
         BUILDER.comment("To reach terminal stage, the timer has to go through all stages combined.");
         PALE_INFECTED_THRESHOLD = BUILDER
                 .comment("How much you can be exposed to Pale before you become infected, measured in seconds. Timer increases when near entities that spread Pale.")
-                .defineInRange("paleInfectedThreshold", 200.0, 0.0, 28800.0);
+                .defineInRange("paleInfectedThreshold", 1800.0, 0.0, 28800.0);
         PALE_STAGE1_THRESHOLD = BUILDER
                 .comment("How long until Pale advances to stage 1, measured in seconds.")
-                .defineInRange("paleStage1Threshold",1200.0,0.0,28800.0);
+                .defineInRange("paleStage1Threshold",6000.0,0.0,28800.0);
         PALE_STAGE2_THRESHOLD = BUILDER
                 .comment("How long until Pale advances to stage 2, measured in seconds.")
-                .defineInRange("paleStage2Threshold",2400.0,0.0,28800.0);
+                .defineInRange("paleStage2Threshold",12000.0,0.0,28800.0);
         PALE_STAGE3_THRESHOLD = BUILDER
                 .comment("How long until Pale advances to stage 3, measured in seconds.")
-                .defineInRange("paleStage3Threshold",3000.0,0.0,28800.0);
+                .defineInRange("paleStage3Threshold",24000.0,0.0,28800.0);
         PALE_TERMINAL_THRESHOLD = BUILDER
                 .comment("How long until Pale reaches terminal stage, measured in seconds.")
-                .defineInRange("paleTerminalThreshold",3600.0,0.0,28800.0);
+                .defineInRange("paleTerminalThreshold",48000.0,0.0,28800.0);
         BUILDER.pop();
 
         BUILDER.comment("Damage timers").push("damageTimers");
@@ -65,13 +65,13 @@ public class ChangedExposedServerConfig
                 .defineInRange("paleStage1DamageTimer",120.0,0.0,600.0);
         PALE_STAGE2_DMG_TIMER = BUILDER
                 .comment("How frequently you should take damage at stage 2, measured in seconds.")
-                .defineInRange("paleStage2DamageTimer",45.0,0.0,600.0);
+                .defineInRange("paleStage2DamageTimer",80.0,0.0,600.0);
         PALE_STAGE3_DMG_TIMER = BUILDER
                 .comment("How frequently you should take damage at stage 3, measured in seconds.")
-                .defineInRange("paleStage3DamageTimer",20.0,0.0,600.0);
+                .defineInRange("paleStage3DamageTimer",30.0,0.0,600.0);
         PALE_TERMINAL_DMG_TIMER = BUILDER
                 .comment("How frequently you should take damage at terminal stage, measured in seconds.")
-                .defineInRange("paleTerminalDamageTimer",5.0,0.0,600.0);
+                .defineInRange("paleTerminalDamageTimer",15.0,0.0,600.0);
         BUILDER.pop();
 
         BUILDER.comment("Damage amounts").push("damageAmounts");

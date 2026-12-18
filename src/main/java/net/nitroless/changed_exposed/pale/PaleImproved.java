@@ -167,7 +167,7 @@ public class PaleImproved {
         // //////////////////// //
         // tick & apply effects //
         // //////////////////// //
-        // TODO: implement damage config values + review
+        // TODO: review, apply regression divider
         if (isTransfurred)
             return;
 

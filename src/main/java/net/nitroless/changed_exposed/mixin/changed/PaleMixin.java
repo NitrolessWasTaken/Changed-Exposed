@@ -14,9 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class PaleMixin {
     @Inject(method = "tickPaleExposure", at = @At("HEAD"), cancellable = true, remap = false)
     private static void tickPaleExposureMixin(Player player, CallbackInfo ci) {
-        // moved my own tickPale away and simply canceled the original
-        // its evil and disgusting but its more manageable for me
-        // this should be fine as long as others dont try to mixin (unlikely)
+        // potentially just cancel this and subscribe to a ticking event on my own?
         PaleImproved.tickPaleButAwesome(player);
         ci.cancel();
     }

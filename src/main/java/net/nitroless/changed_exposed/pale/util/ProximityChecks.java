@@ -1,5 +1,6 @@
 package net.nitroless.changed_exposed.pale.util;
 
+import com.mojang.datafixers.util.Pair;
 import net.ltxprogrammer.changed.init.ChangedTags;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -33,30 +34,46 @@ public class ProximityChecks {
         return (int)player.level().getEntitiesOfClass(LivingEntity.class, new AABB(player.blockPosition()).inflate(range, range/2, range)).stream().filter(LivingEntity -> LivingEntity.getType().is(ChangedTags.EntityTypes.PALE_LARGE_EXPOSURE)).count();
     }
 
-    public static int playerProximityExposureAmount(Player player) {
-        AtomicInteger amount = new AtomicInteger(0);
+    // TODO: guess
+    public static int blockProximityLightExposureAmount(Player player) {
+
+        return 0;
+    }
+
+    public static int blockProximityHeavyExposureAmount(Player player) {
+        return 0;
+    }
+
+    // im cooking some BULLSHIT!!!!!
+    public static Pair<Integer, Integer> playerProximityExposureAmount(Player player) {
+        AtomicInteger amountLight = new AtomicInteger(0);
+        AtomicInteger amountHeavy = new AtomicInteger(0);
+
         player.level().getEntitiesOfClass(Player.class, new AABB(player.blockPosition()).inflate(range, range/2, range)).forEach(thatPlayer -> {
+            final int lightProtection = EquipmentChecks.countLightPaleProtection(thatPlayer);
+            final int heavyProtection = EquipmentChecks.countHeavyPaleProtection(thatPlayer);
             if (player == thatPlayer) return;
             if (thatPlayer.isCreative() || thatPlayer.isSpectator()) return;
 
             int otherExposure = PlayerDataUtil.getExposure(thatPlayer);
-            if (otherExposure >= ChangedExposedServerConfig.PALE_STAGE1_THRESHOLD.get())
-                amount.addAndGet(1);
-            if (otherExposure >= ChangedExposedServerConfig.PALE_STAGE2_THRESHOLD.get())
-                amount.addAndGet(1);
+            if (otherExposure >= ChangedExposedServerConfig.PALE_STAGE1_THRESHOLD.get() && heavyProtection == 0)
+                amountLight.addAndGet(1);
+            if (otherExposure >= ChangedExposedServerConfig.PALE_STAGE2_THRESHOLD.get() && heavyProtection == 0)
+                amountLight.addAndGet(1);
             if (otherExposure >= ChangedExposedServerConfig.PALE_STAGE3_THRESHOLD.get())
-                amount.addAndGet(1);
+                amountHeavy.addAndGet(1);
             if (otherExposure >= ChangedExposedServerConfig.PALE_TERMINAL_THRESHOLD.get())
-                amount.addAndGet(1);
+                amountHeavy.addAndGet(1);
 
-            amount.addAndGet(EquipmentChecks.countLightPaleProtection(thatPlayer));
-            amount.addAndGet(EquipmentChecks.countHeavyPaleProtection(thatPlayer)*2);
+            amountLight.addAndGet(-lightProtection);
+            amountHeavy.addAndGet(-heavyProtection);
         });
 
-        if (amount.get() < 0)
-            return 0;
-        return amount.get();
-    }
+        if (amountLight.get() < 0)
+            amountLight.set(0);
+        if (amountHeavy.get() < 0)
+            amountHeavy.set(0);
 
-    // nvm ignore everything that was here
+        return new Pair<>(amountLight.get(), amountHeavy.get());
+    }
 }

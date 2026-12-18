@@ -65,9 +65,10 @@ public class PaleImproved {
 
         int lightEntityExposureAmount = ProximityChecks.entityProximityLightExposureAmount(player);
         int heavyEntityExposureAmount = ProximityChecks.entityProximityHeavyExposureAmount(player);
-        int lightBlockExposureAmount; // TBA
-        int heavyBlockExposureAmount; // TBA
-        int playerExposureAmount = ProximityChecks.playerProximityExposureAmount(player);
+        int lightBlockExposureAmount = ProximityChecks.blockProximityLightExposureAmount(player);
+        int heavyBlockExposureAmount = ProximityChecks.blockProximityHeavyExposureAmount(player);
+        int lightPlayerExposureAmount = ProximityChecks.playerProximityExposureAmount(player).getFirst();
+        int heavyPlayerExposureAmount = ProximityChecks.playerProximityExposureAmount(player).getSecond();
 
         final int PALE_INFECTED_THRESHOLD = (int)(ChangedExposedServerConfig.PALE_INFECTED_THRESHOLD.get()*20);
         final int PALE_STAGE1_THRESHOLD = (int)(ChangedExposedServerConfig.PALE_STAGE1_THRESHOLD.get()*20);

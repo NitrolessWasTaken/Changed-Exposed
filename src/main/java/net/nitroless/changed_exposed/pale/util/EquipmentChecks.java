@@ -7,11 +7,7 @@ import net.minecraft.world.item.ItemStack;
 import net.nitroless.changed_exposed.data.ExposedTags;
 
 public class EquipmentChecks {
-    // we go through each slot one by one
-    // since i dont have a bajillion custom slots, there is no point in iterating through them
-    // curios/accessories can fuck themselves lmao
-    // changed mod provides its own method for checking equipment anyway
-    // TODO: test this, i dont trust myself
+    // TODO: test this
     public static int countLightPaleProtection(Player player) {
         int counter = 0;
         ItemStack helmet = player.getItemBySlot(EquipmentSlot.HEAD);

@@ -37,6 +37,7 @@ public class PlayerDataUtil {
 
     public static void setExposure(Player player, int amount) {
         player.getCapability(PlayerDataProvider.PLAYER_DATA).ifPresent(data -> {
+            if (amount == data.getExposure()) return;
             data.setExposure(amount);
             if (player instanceof ServerPlayer serverPlayer && ChangedExposedServerConfig.DEBUG.get()) {
                 syncIntegers(serverPlayer);
@@ -45,11 +46,13 @@ public class PlayerDataUtil {
     }
     public static void setPreviousExposure(Player player, int amount) {
         player.getCapability(PlayerDataProvider.PLAYER_DATA).ifPresent(data -> {
+            if (amount == data.getExposurePrev()) return;
             data.setExposurePrev(amount);
         });
     }
     public static void setRegression(Player player, int amount) {
         player.getCapability(PlayerDataProvider.PLAYER_DATA).ifPresent(data -> {
+            if (amount == data.getRegression()) return;
             data.setRegression(amount);
             if (player instanceof ServerPlayer serverPlayer && ChangedExposedServerConfig.DEBUG.get()) {
                 syncIntegers(serverPlayer);
@@ -58,6 +61,7 @@ public class PlayerDataUtil {
     }
     public static void setCuredState(Player player, boolean result) {
         player.getCapability(PlayerDataProvider.PLAYER_DATA).ifPresent(data -> {
+            if (result == data.getCuredState()) return;
             data.setCuredState(result);
             if (player instanceof ServerPlayer serverPlayer && ChangedExposedServerConfig.DEBUG.get()) {
                 syncBooleans(serverPlayer);
@@ -66,6 +70,7 @@ public class PlayerDataUtil {
     }
     public static void setLightProtection(Player player, boolean result) {
         player.getCapability(PlayerDataProvider.PLAYER_DATA).ifPresent(data -> {
+            if (result == data.getLightProtected()) return;
             data.setLightProtected(result);
             if (player instanceof ServerPlayer serverPlayer && ChangedExposedServerConfig.DEBUG.get()) {
                 syncBooleans(serverPlayer);
@@ -74,6 +79,7 @@ public class PlayerDataUtil {
     }
     public static void setHeavyProtection(Player player, boolean result) {
         player.getCapability(PlayerDataProvider.PLAYER_DATA).ifPresent(data -> {
+            if (result == data.getHeavyProtected()) return;
             data.setHeavyProtected(result);
             if (player instanceof ServerPlayer serverPlayer && ChangedExposedServerConfig.DEBUG.get()) {
                 syncBooleans(serverPlayer);

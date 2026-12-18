@@ -61,11 +61,11 @@ public class DebugDataClientHolder {
 
     public static String getPaleStage() {
         // yandere dev type shit
-        if (exposure > ChangedExposedServerConfig.PALE_INFECTED_THRESHOLD.get()) {
-            if (exposure > ChangedExposedServerConfig.PALE_STAGE1_THRESHOLD.get()) {
-                if (exposure > ChangedExposedServerConfig.PALE_STAGE2_THRESHOLD.get()) {
-                    if (exposure > ChangedExposedServerConfig.PALE_STAGE3_THRESHOLD.get()) {
-                       if (exposure > ChangedExposedServerConfig.PALE_TERMINAL_THRESHOLD.get()) {
+        if (exposure > ChangedExposedServerConfig.PALE_INFECTED_THRESHOLD.get()*20) {
+            if (exposure > ChangedExposedServerConfig.PALE_STAGE1_THRESHOLD.get()*20) {
+                if (exposure > ChangedExposedServerConfig.PALE_STAGE2_THRESHOLD.get()*20) {
+                    if (exposure > ChangedExposedServerConfig.PALE_STAGE3_THRESHOLD.get()*20) {
+                       if (exposure > ChangedExposedServerConfig.PALE_TERMINAL_THRESHOLD.get()*20) {
                            return Component.translatable("changed_exposed.debug.hud.pale_stage.stage_terminal").getString();
                        }
                        return Component.translatable("changed_exposed.debug.hud.pale_stage.stage_3").getString();

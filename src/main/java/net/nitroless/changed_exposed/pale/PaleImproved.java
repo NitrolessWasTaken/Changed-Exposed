@@ -20,7 +20,6 @@ import static net.ltxprogrammer.changed.process.Pale.getPaleExposure;
 import static net.ltxprogrammer.changed.process.Pale.isCured;
 
 public class PaleImproved {
-    // now the fun part
     public static void curePale(Player player) {
         PlayerDataUtil.setCuredState(player, true);
         PlayerDataUtil.setExposure(player, -1);
@@ -44,6 +43,9 @@ public class PaleImproved {
     // update: i have NO idea what i was trying to do here
     // update again: i'll likely be using this to check when we crossed threshold boundaries and display messages
     public static void checkAndTryToSendStatusMessage(Player player, int currentExposure, int previousExposure) {}
+
+
+
 
     public static void tickPaleButAwesome(Player player) {
         // return early if possible
@@ -106,9 +108,12 @@ public class PaleImproved {
             regression--;
         }
 
+        final int totalLightExposure = lightBlockExposureAmount+lightEntityExposureAmount+lightPlayerExposureAmount;
+        final int totalHeavyExposure = heavyBlockExposureAmount+heavyEntityExposureAmount+heavyPlayerExposureAmount;
+
         if (heavyProtectionAmount == 0)
-            exposure += lightEntityExposureAmount - lightProtectionAmount;
-        exposure += heavyEntityExposureAmount*2 - lightProtectionAmount - heavyProtectionAmount*2;
+            exposure += totalLightExposure - lightProtectionAmount;
+        exposure += totalHeavyExposure*2 - lightProtectionAmount - heavyProtectionAmount*2;
 
 
         // jump back to zero in case we end up in the negatives before saving the values

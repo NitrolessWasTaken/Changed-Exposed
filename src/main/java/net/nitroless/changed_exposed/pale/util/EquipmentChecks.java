@@ -27,7 +27,7 @@ public class EquipmentChecks {
         // TODO: find a way to count instead of just check
         boolean accessories = AccessorySlots.isWearing(player, itemStack -> itemStack.is(ExposedTags.ItemTags.light_pale_protection));
 
-        return  counter;
+        return counter;
     }
 
     public static int countHeavyPaleProtection(Player player) {
@@ -37,13 +37,18 @@ public class EquipmentChecks {
         ItemStack leggings = player.getItemBySlot(EquipmentSlot.LEGS);
         ItemStack boots = player.getItemBySlot(EquipmentSlot.FEET);
 
-        boolean isHeadWorn = helmet.is(ExposedTags.ItemTags.heavy_pale_protection);
-        boolean isChestWorn = chestplate.is(ExposedTags.ItemTags.heavy_pale_protection);
-        boolean isLegsWorn = leggings.is(ExposedTags.ItemTags.heavy_pale_protection);
-        boolean isBootsWorn = boots.is(ExposedTags.ItemTags.heavy_pale_protection);
+        if (helmet.is(ExposedTags.ItemTags.heavy_pale_protection))
+            counter++;
+        if (chestplate.is(ExposedTags.ItemTags.heavy_pale_protection))
+            counter++;
+        if (leggings.is(ExposedTags.ItemTags.heavy_pale_protection))
+            counter++;
+        if (boots.is(ExposedTags.ItemTags.heavy_pale_protection))
+            counter++;
 
+        // same here
         boolean accessories = AccessorySlots.isWearing(player, itemStack -> itemStack.is(ExposedTags.ItemTags.heavy_pale_protection));
 
-        return  counter;
+        return counter;
     }
 }

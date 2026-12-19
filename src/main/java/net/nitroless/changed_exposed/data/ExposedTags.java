@@ -20,6 +20,8 @@ public class ExposedTags {
     }
 
     public static class BlockTags {
+        public static final TagKey<Block> light_pale_emitter = tag("light_pale_emitter");
+        public static final TagKey<Block> heavy_pale_emitter = tag("heavy_pale_emitter");
 
         private static TagKey<Block> tag(String name) {
             return TagKey.create(Registries.BLOCK, new ResourceLocation(ChangedExposed.MODID, name));

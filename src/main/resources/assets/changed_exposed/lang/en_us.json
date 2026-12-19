@@ -32,5 +32,6 @@
   "changed_exposed.debug.hud.pale_stage.stage_3": "Stage 3",
   "changed_exposed.debug.hud.pale_stage.stage_terminal": "Terminal",
   "changed_exposed.debug.hud.yes": "Yes",
-  "changed_exposed.debug.hud.no": "No"
+  "changed_exposed.debug.hud.no": "No",
+  "changed_exposed.creative.title": "Changed: Exposed"
 }

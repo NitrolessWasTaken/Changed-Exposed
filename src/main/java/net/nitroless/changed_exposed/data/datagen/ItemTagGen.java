@@ -1,4 +1,4 @@
-package net.nitroless.changed_exposed.data.datagen.tag;
+package net.nitroless.changed_exposed.data.datagen;
 
 import net.ltxprogrammer.changed.init.ChangedItems;
 import net.minecraft.core.HolderLookup;
@@ -20,7 +20,9 @@ public class ItemTagGen extends ItemTagsProvider {
     @Override
     protected void addTags(HolderLookup.Provider pProvider) {
         this.tag(ExposedTags.ItemTags.light_pale_protection)
-                .add(ChangedItems.FACE_MASK.get());
+                .add(ChangedItems.FACE_MASK.get())
+                .add(ChangedItems.NITRILE_GLOVES.get())
+                .add(ChangedItems.WETSUIT.get());
 
         this.tag(ExposedTags.ItemTags.heavy_pale_protection)
                 .add(ChangedItems.GAS_MASK.get());

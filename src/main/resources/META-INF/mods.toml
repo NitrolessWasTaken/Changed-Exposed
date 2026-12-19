@@ -65,5 +65,5 @@ side = "BOTH"
 modId="changed"
 mandatory=true
 versionRange="[${changed_version}]"
-ordering="NONE"
+ordering="AFTER"
 side="BOTH"

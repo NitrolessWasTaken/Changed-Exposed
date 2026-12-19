@@ -83,12 +83,10 @@ public class PaleImproved {
         final int PALE_STAGE3_DMG_INTERVAL = (int)(ChangedExposedServerConfig.PALE_STAGE3_DMG_TIMER.get()*20);
         final int PALE_TERMINAL_DMG_INTERVAL = (int)(ChangedExposedServerConfig.PALE_TERMINAL_DMG_TIMER.get()*20);
 
-        // i dont trust that there is no warning for slapping an integer into a float variable
-        // im probably just schizo and java is smart tho
-        final float PALE_STAGE1_DMG_AMOUNT = (float) ChangedExposedServerConfig.PALE_STAGE1_DMG.get();
-        final float PALE_STAGE2_DMG_AMOUNT = (float) ChangedExposedServerConfig.PALE_STAGE2_DMG.get();
-        final float PALE_STAGE3_DMG_AMOUNT = (float) ChangedExposedServerConfig.PALE_STAGE3_DMG.get();
-        final float PALE_TERMINAL_DMG_AMOUNT = (float) ChangedExposedServerConfig.PALE_TERMINAL_DMG.get();
+        final float PALE_STAGE1_DMG_AMOUNT = ChangedExposedServerConfig.PALE_STAGE1_DMG.get();
+        final float PALE_STAGE2_DMG_AMOUNT = ChangedExposedServerConfig.PALE_STAGE2_DMG.get();
+        final float PALE_STAGE3_DMG_AMOUNT = ChangedExposedServerConfig.PALE_STAGE3_DMG.get();
+        final float PALE_TERMINAL_DMG_AMOUNT = ChangedExposedServerConfig.PALE_TERMINAL_DMG.get();
 
         // dont forget that i need this for threshold crossing messages!!
         PlayerDataUtil.setPreviousExposure(player, PlayerDataUtil.getExposure(player));
@@ -117,6 +115,7 @@ public class PaleImproved {
 
 
         // jump back to zero in case we end up in the negatives before saving the values
+        // then save our values
         if (exposure < 0)
             exposure = 0;
         if (regression < 0)

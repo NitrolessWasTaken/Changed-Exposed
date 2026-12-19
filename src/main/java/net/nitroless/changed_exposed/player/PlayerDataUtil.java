@@ -5,8 +5,8 @@ import net.minecraft.world.entity.player.Player;
 import net.nitroless.changed_exposed.ChangedExposed;
 import net.nitroless.changed_exposed.ChangedExposedServerConfig;
 import net.nitroless.changed_exposed.network.DebugNetworkChannel;
-import net.nitroless.changed_exposed.network.SyncDebugBools;
-import net.nitroless.changed_exposed.network.SyncDebugNumbers;
+import net.nitroless.changed_exposed.network.DebugPacketSlow;
+import net.nitroless.changed_exposed.network.DebugPacketFast;
 
 // NOTE: this is data available to the server. the client cant see this.
 // not to be confused with DebugDataClientHolder
@@ -24,11 +24,11 @@ public class PlayerDataUtil {
     public static boolean getCuredState(Player player) {
         return player.getCapability(PlayerDataProvider.PLAYER_DATA).map(IPlayerData::getCuredState).orElse(false);
     }
-    public static boolean getLightProtection(Player player) {
-        return player.getCapability(PlayerDataProvider.PLAYER_DATA).map(IPlayerData::getLightProtected).orElse(false);
+    public static int getLightProtection(Player player) {
+        return player.getCapability(PlayerDataProvider.PLAYER_DATA).map(IPlayerData::getLightProtection).orElse(0);
     }
-    public static boolean getHeavyProtection(Player player) {
-        return player.getCapability(PlayerDataProvider.PLAYER_DATA).map(IPlayerData::getHeavyProtected).orElse(false);
+    public static int getHeavyProtection(Player player) {
+        return player.getCapability(PlayerDataProvider.PLAYER_DATA).map(IPlayerData::getHeavyProtection).orElse(0);
     }
 
     public static void setExposure(Player player, int amount) {
@@ -36,7 +36,7 @@ public class PlayerDataUtil {
             if (amount == data.getExposure()) return;
             data.setExposure(amount);
             if (player instanceof ServerPlayer serverPlayer && ChangedExposedServerConfig.DEBUG.get()) {
-                syncIntegers(serverPlayer);
+                syncFast(serverPlayer);
             }
         });
     }
@@ -51,7 +51,7 @@ public class PlayerDataUtil {
             if (amount == data.getRegression()) return;
             data.setRegression(amount);
             if (player instanceof ServerPlayer serverPlayer && ChangedExposedServerConfig.DEBUG.get()) {
-                syncIntegers(serverPlayer);
+                syncFast(serverPlayer);
             }
         });
     }
@@ -60,25 +60,25 @@ public class PlayerDataUtil {
             if (result == data.getCuredState()) return;
             data.setCuredState(result);
             if (player instanceof ServerPlayer serverPlayer && ChangedExposedServerConfig.DEBUG.get()) {
-                syncBooleans(serverPlayer);
+                syncSlow(serverPlayer);
             }
         });
     }
-    public static void setLightProtection(Player player, boolean result) {
+    public static void setLightProtection(Player player, int result) {
         player.getCapability(PlayerDataProvider.PLAYER_DATA).ifPresent(data -> {
-            if (result == data.getLightProtected()) return;
-            data.setLightProtected(result);
+            if (result == data.getLightProtection()) return;
+            data.setLightProtection(result);
             if (player instanceof ServerPlayer serverPlayer && ChangedExposedServerConfig.DEBUG.get()) {
-                syncBooleans(serverPlayer);
+                syncSlow(serverPlayer);
             }
         });
     }
-    public static void setHeavyProtection(Player player, boolean result) {
+    public static void setHeavyProtection(Player player, int result) {
         player.getCapability(PlayerDataProvider.PLAYER_DATA).ifPresent(data -> {
-            if (result == data.getHeavyProtected()) return;
-            data.setHeavyProtected(result);
+            if (result == data.getHeavyProtection()) return;
+            data.setHeavyProtection(result);
             if (player instanceof ServerPlayer serverPlayer && ChangedExposedServerConfig.DEBUG.get()) {
-                syncBooleans(serverPlayer);
+                syncSlow(serverPlayer);
             }
         });
     }
@@ -103,20 +103,20 @@ public class PlayerDataUtil {
         setRegression(player, currentRegression - amount);
     }
 
-    public static void syncIntegers(ServerPlayer player) {
+    public static void syncFast(ServerPlayer player) {
         int exposure =  getExposure(player);
         int regression =  getRegression(player);
-        DebugNetworkChannel.sendToPlayer(new SyncDebugNumbers(exposure, regression), player);
+        DebugNetworkChannel.sendToPlayer(new DebugPacketFast(exposure, regression), player);
         if (ChangedExposedServerConfig.LOG_PACKETS.get())
             ChangedExposed.LOGGER.debug("Packet sent to " + player.getDisplayName().getString() + " containing values: " +  exposure + ", " + regression);
     }
 
-    public static void syncBooleans(ServerPlayer player) {
+    public static void syncSlow(ServerPlayer player) {
         boolean cured = getCuredState(player);
-        boolean lightProtected = getLightProtection(player);
-        boolean heavyProtected = getHeavyProtection(player);
-        DebugNetworkChannel.sendToPlayer(new SyncDebugBools(cured, lightProtected, heavyProtected), player);
+        int lightProtection = getLightProtection(player);
+        int heavyProtection = getHeavyProtection(player);
+        DebugNetworkChannel.sendToPlayer(new DebugPacketSlow(cured, lightProtection, heavyProtection), player);
         if (ChangedExposedServerConfig.LOG_PACKETS.get())
-            ChangedExposed.LOGGER.debug("Packet sent to " + player.getDisplayName().getString() + " containing values: " + cured + ", " + lightProtected + ", " + heavyProtected);
+            ChangedExposed.LOGGER.debug("Packet sent to " + player.getDisplayName().getString() + " containing values: " + cured + ", " + lightProtection + ", " + heavyProtection);
     }
 }

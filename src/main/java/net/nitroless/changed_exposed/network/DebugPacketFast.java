@@ -5,16 +5,16 @@ import net.minecraftforge.network.NetworkEvent;
 
 import java.util.function.Supplier;
 
-public class SyncDebugNumbers {
+public class DebugPacketFast {
     private final int exposure;
     private final int regression;
 
-    public SyncDebugNumbers(int exposure, int regression) {
+    public DebugPacketFast(int exposure, int regression) {
         this.exposure = exposure;
         this.regression = regression;
     }
 
-    public SyncDebugNumbers(FriendlyByteBuf buf) {
+    public DebugPacketFast(FriendlyByteBuf buf) {
         this.exposure = buf.readInt();
         this.regression = buf.readInt();
     }

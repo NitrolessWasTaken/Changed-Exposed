@@ -15,9 +15,9 @@ public interface IPlayerData {
     boolean getCuredState();
     void setCuredState(boolean isCured);
 
-    boolean getLightProtected();
-    void setLightProtected(boolean isLightProtected);
+    int getLightProtection();
+    void setLightProtection(int isLightProtected);
 
-    boolean getHeavyProtected();
-    void setHeavyProtected(boolean isHeavyProtected);
+    int getHeavyProtection();
+    void setHeavyProtection(int isHeavyProtected);
 }

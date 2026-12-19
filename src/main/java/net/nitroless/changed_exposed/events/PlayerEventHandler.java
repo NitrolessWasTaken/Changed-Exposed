@@ -43,8 +43,8 @@ public class PlayerEventHandler {
         @SubscribeEvent
         public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
             if (event.getEntity() instanceof ServerPlayer serverPlayer) {
-                PlayerDataUtil.syncIntegers(serverPlayer);
-                PlayerDataUtil.syncBooleans(serverPlayer);
+                PlayerDataUtil.syncFast(serverPlayer);
+                PlayerDataUtil.syncSlow(serverPlayer);
             }
         }
     }

@@ -23,16 +23,16 @@ public class DebugNetworkChannel {
     }
 
     public static void register() {
-        INSTANCE.messageBuilder(SyncDebugNumbers.class, getId(), NetworkDirection.PLAY_TO_CLIENT)
-                .decoder(SyncDebugNumbers::new)
-                .encoder(SyncDebugNumbers::toBytes)
-                .consumerMainThread(SyncDebugNumbers::handle)
+        INSTANCE.messageBuilder(DebugPacketFast.class, getId(), NetworkDirection.PLAY_TO_CLIENT)
+                .decoder(DebugPacketFast::new)
+                .encoder(DebugPacketFast::toBytes)
+                .consumerMainThread(DebugPacketFast::handle)
                 .add();
 
-        INSTANCE.messageBuilder(SyncDebugBools.class, getId(), NetworkDirection.PLAY_TO_CLIENT)
-                .decoder(SyncDebugBools::new)
-                .encoder(SyncDebugBools::toBytes)
-                .consumerMainThread(SyncDebugBools::handle)
+        INSTANCE.messageBuilder(DebugPacketSlow.class, getId(), NetworkDirection.PLAY_TO_CLIENT)
+                .decoder(DebugPacketSlow::new)
+                .encoder(DebugPacketSlow::toBytes)
+                .consumerMainThread(DebugPacketSlow::handle)
                 .add();
     }
 }

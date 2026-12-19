@@ -8,8 +8,10 @@ public class PlayerData implements IPlayerData, INBTSerializable<CompoundTag> {
     private int exposurePrev;
     private int regression;
     private boolean isCured;
-    private boolean isLightProtected;
-    private boolean isHeavyProtected;
+    private int lightProtectionAmount;
+    private int heavyProtectionAmount;
+    private int lightProtectionModifier;
+    private int heavyProtectionModifier;
 
     @Override
     public int getExposurePrev() {return exposurePrev;}
@@ -20,9 +22,9 @@ public class PlayerData implements IPlayerData, INBTSerializable<CompoundTag> {
     @Override
     public boolean getCuredState() {return isCured;}
     @Override
-    public boolean getLightProtected() {return isLightProtected;}
+    public int getLightProtection() {return lightProtectionAmount;}
     @Override
-    public boolean getHeavyProtected() {return isHeavyProtected;}
+    public int getHeavyProtection() {return heavyProtectionAmount;}
 
 
     @Override
@@ -42,12 +44,12 @@ public class PlayerData implements IPlayerData, INBTSerializable<CompoundTag> {
         this.isCured = isCured;
     }
     @Override
-    public void setLightProtected(boolean isLightProtected) {
-        this.isLightProtected = isLightProtected;
+    public void setLightProtection(int lightProtection) {
+        this.lightProtectionAmount = lightProtection;
     }
     @Override
-    public void setHeavyProtected(boolean isHeavyProtected) {
-        this.isHeavyProtected = isHeavyProtected;
+    public void setHeavyProtection(int heavyProtection) {
+        this.heavyProtectionAmount = heavyProtection;
     }
 
     @Override
@@ -56,8 +58,8 @@ public class PlayerData implements IPlayerData, INBTSerializable<CompoundTag> {
         tag.putInt("exposure", this.exposure);
         tag.putInt("exposurePrev", this.exposurePrev);
         tag.putBoolean("isCured", this.isCured);
-        tag.putBoolean("isLightProtected", this.isLightProtected);
-        tag.putBoolean("isHeavyProtected", this.isHeavyProtected);
+        tag.putInt("lightProtectionAmount", this.lightProtectionAmount);
+        tag.putInt("heavyProtection", this.heavyProtectionAmount);
         return tag;
     }
 
@@ -66,7 +68,7 @@ public class PlayerData implements IPlayerData, INBTSerializable<CompoundTag> {
         this.exposure = nbt.getInt("exposure");
         this.exposurePrev = nbt.getInt("exposurePrev");
         this.isCured = nbt.getBoolean("isCured");
-        this.isLightProtected = nbt.getBoolean("isLightProtected");
-        this.isHeavyProtected = nbt.getBoolean("isHeavyProtected");
+        this.lightProtectionAmount = nbt.getInt("lightProtectionAmount");
+        this.heavyProtectionAmount = nbt.getInt("heavyProtectionAmount");
     }
 }

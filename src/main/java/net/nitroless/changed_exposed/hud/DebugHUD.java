@@ -36,8 +36,8 @@ public class DebugHUD {
         String regression_state = DebugDataClientHolder.isRegressing();
         String pale_stage = DebugDataClientHolder.getPaleStage();
         String cured_state = DebugDataClientHolder.getCuredState();
-        String light_protect = DebugDataClientHolder.getLightProtected();
-        String heavy_protect = DebugDataClientHolder.getHeavyProtected();
+        int light_protect = DebugDataClientHolder.getLightProtected();
+        int heavy_protect = DebugDataClientHolder.getHeavyProtected();
 
         if (!ChangedExposedServerConfig.DEBUG.get()) {
             guiGraphics.drawString(mc.font, no_debug, 5, 5, 0xFFFF0000, true);

@@ -15,17 +15,17 @@ public class EquipmentChecks {
         ItemStack leggings = player.getItemBySlot(EquipmentSlot.LEGS);
         ItemStack boots = player.getItemBySlot(EquipmentSlot.FEET);
 
-        if (helmet.is(ExposedTags.ItemTags.light_pale_protection))
+        if (helmet.is(ExposedTags.ItemTags.LIGHT_PALE_PROTECTION))
             counter++;
-        if (chestplate.is(ExposedTags.ItemTags.light_pale_protection))
+        if (chestplate.is(ExposedTags.ItemTags.LIGHT_PALE_PROTECTION))
             counter++;
-        if (leggings.is(ExposedTags.ItemTags.light_pale_protection))
+        if (leggings.is(ExposedTags.ItemTags.LIGHT_PALE_PROTECTION))
             counter++;
-        if (boots.is(ExposedTags.ItemTags.light_pale_protection))
+        if (boots.is(ExposedTags.ItemTags.LIGHT_PALE_PROTECTION))
             counter++;
 
         // TODO: find a way to count instead of just check
-        boolean accessories = AccessorySlots.isWearing(player, itemStack -> itemStack.is(ExposedTags.ItemTags.light_pale_protection));
+        boolean accessories = AccessorySlots.isWearing(player, itemStack -> itemStack.is(ExposedTags.ItemTags.LIGHT_PALE_PROTECTION));
 
         return counter;
     }
@@ -37,17 +37,17 @@ public class EquipmentChecks {
         ItemStack leggings = player.getItemBySlot(EquipmentSlot.LEGS);
         ItemStack boots = player.getItemBySlot(EquipmentSlot.FEET);
 
-        if (helmet.is(ExposedTags.ItemTags.heavy_pale_protection))
+        if (helmet.is(ExposedTags.ItemTags.HEAVY_PALE_PROTECTION))
             counter++;
-        if (chestplate.is(ExposedTags.ItemTags.heavy_pale_protection))
+        if (chestplate.is(ExposedTags.ItemTags.HEAVY_PALE_PROTECTION))
             counter++;
-        if (leggings.is(ExposedTags.ItemTags.heavy_pale_protection))
+        if (leggings.is(ExposedTags.ItemTags.HEAVY_PALE_PROTECTION))
             counter++;
-        if (boots.is(ExposedTags.ItemTags.heavy_pale_protection))
+        if (boots.is(ExposedTags.ItemTags.HEAVY_PALE_PROTECTION))
             counter++;
 
         // same here
-        boolean accessories = AccessorySlots.isWearing(player, itemStack -> itemStack.is(ExposedTags.ItemTags.heavy_pale_protection));
+        boolean accessories = AccessorySlots.isWearing(player, itemStack -> itemStack.is(ExposedTags.ItemTags.HEAVY_PALE_PROTECTION));
 
         return counter;
     }

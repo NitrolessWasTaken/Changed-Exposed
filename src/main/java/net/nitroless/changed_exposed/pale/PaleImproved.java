@@ -2,22 +2,12 @@ package net.nitroless.changed_exposed.pale;
 
 import net.ltxprogrammer.changed.init.ChangedDamageSources;
 import net.ltxprogrammer.changed.init.ChangedGameRules;
-import net.ltxprogrammer.changed.process.Pale;
 import net.ltxprogrammer.changed.process.ProcessTransfur;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.phys.AABB;
 import net.nitroless.changed_exposed.ChangedExposedServerConfig;
 import net.nitroless.changed_exposed.pale.util.ProximityChecks;
-import net.nitroless.changed_exposed.player.IPlayerData;
-import net.nitroless.changed_exposed.player.PlayerDataProvider;
 import net.nitroless.changed_exposed.pale.util.EquipmentChecks;
 import net.nitroless.changed_exposed.player.PlayerDataUtil;
-
-import java.util.concurrent.atomic.AtomicInteger;
-
-import static net.ltxprogrammer.changed.process.Pale.getPaleExposure;
-import static net.ltxprogrammer.changed.process.Pale.isCured;
 
 public class PaleImproved {
     public static void curePale(Player player) {
@@ -65,12 +55,12 @@ public class PaleImproved {
         final int lightProtectionAmount = EquipmentChecks.countLightPaleProtection(player);
         final int heavyProtectionAmount = EquipmentChecks.countHeavyPaleProtection(player);
 
-        int lightEntityExposureAmount = ProximityChecks.entityProximityLightExposureAmount(player);
-        int heavyEntityExposureAmount = ProximityChecks.entityProximityHeavyExposureAmount(player);
-        int lightBlockExposureAmount = ProximityChecks.blockProximityLightExposureAmount(player);
-        int heavyBlockExposureAmount = ProximityChecks.blockProximityHeavyExposureAmount(player);
-        int lightPlayerExposureAmount = ProximityChecks.playerProximityExposureAmount(player).getFirst();
-        int heavyPlayerExposureAmount = ProximityChecks.playerProximityExposureAmount(player).getSecond();
+        int lightEntityExposureAmount = ProximityChecks.calculateNearbyEntityExposure(player).light();
+        int heavyEntityExposureAmount = ProximityChecks.calculateNearbyEntityExposure(player).heavy();
+        int lightBlockExposureAmount = ProximityChecks.calculateNearbyBlockExposure(player).light();
+        int heavyBlockExposureAmount = ProximityChecks.calculateNearbyBlockExposure(player).heavy();
+        int lightPlayerExposureAmount = ProximityChecks.calculateNearbyPlayerExposure(player).light();
+        int heavyPlayerExposureAmount = ProximityChecks.calculateNearbyPlayerExposure(player).heavy();
 
         final int PALE_INFECTED_THRESHOLD = (int)(ChangedExposedServerConfig.PALE_INFECTED_THRESHOLD.get()*20);
         final int PALE_STAGE1_THRESHOLD = (int)(ChangedExposedServerConfig.PALE_STAGE1_THRESHOLD.get()*20);

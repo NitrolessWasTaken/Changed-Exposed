@@ -17,7 +17,7 @@ public class BlockTagGen extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider pProvider) {
-        this.tag(ExposedTags.BlockTags.light_pale_emitter);
-        this.tag(ExposedTags.BlockTags.heavy_pale_emitter);
+        this.tag(ExposedTags.BlockTags.LIGHT_PALE_EMITTER);
+        this.tag(ExposedTags.BlockTags.HEAVY_PALE_EMITTER);
     }
 }

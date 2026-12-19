@@ -19,12 +19,12 @@ public class ItemTagGen extends ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider pProvider) {
-        this.tag(ExposedTags.ItemTags.light_pale_protection)
+        this.tag(ExposedTags.ItemTags.LIGHT_PALE_PROTECTION)
                 .add(ChangedItems.FACE_MASK.get())
                 .add(ChangedItems.NITRILE_GLOVES.get())
                 .add(ChangedItems.WETSUIT.get());
 
-        this.tag(ExposedTags.ItemTags.heavy_pale_protection)
+        this.tag(ExposedTags.ItemTags.HEAVY_PALE_PROTECTION)
                 .add(ChangedItems.GAS_MASK.get());
     }
 }

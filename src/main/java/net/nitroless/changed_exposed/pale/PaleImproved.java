@@ -3,6 +3,8 @@ package net.nitroless.changed_exposed.pale;
 import net.ltxprogrammer.changed.init.ChangedDamageSources;
 import net.ltxprogrammer.changed.init.ChangedGameRules;
 import net.ltxprogrammer.changed.process.ProcessTransfur;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.player.Player;
 import net.nitroless.changed_exposed.ChangedExposedServerConfig;
 import net.nitroless.changed_exposed.pale.util.ProximityChecks;
@@ -62,21 +64,7 @@ public class PaleImproved {
         int lightPlayerExposureAmount = ProximityChecks.calculateNearbyPlayerExposure(player).light();
         int heavyPlayerExposureAmount = ProximityChecks.calculateNearbyPlayerExposure(player).heavy();
 
-        final int PALE_INFECTED_THRESHOLD = (int)(ChangedExposedServerConfig.PALE_INFECTED_THRESHOLD.get()*20);
-        final int PALE_STAGE1_THRESHOLD = (int)(ChangedExposedServerConfig.PALE_STAGE1_THRESHOLD.get()*20);
-        final int PALE_STAGE2_THRESHOLD = (int)(ChangedExposedServerConfig.PALE_STAGE2_THRESHOLD.get()*20);
-        final int PALE_STAGE3_THRESHOLD = (int)(ChangedExposedServerConfig.PALE_STAGE3_THRESHOLD.get()*20);
-        final int PALE_TERMINAL_THRESHOLD = (int)(ChangedExposedServerConfig.PALE_TERMINAL_THRESHOLD.get()*20);
-
-        final int PALE_STAGE1_DMG_INTERVAL = (int)(ChangedExposedServerConfig.PALE_STAGE1_DMG_TIMER.get()*20);
-        final int PALE_STAGE2_DMG_INTERVAL = (int)(ChangedExposedServerConfig.PALE_STAGE2_DMG_TIMER.get()*20);
-        final int PALE_STAGE3_DMG_INTERVAL = (int)(ChangedExposedServerConfig.PALE_STAGE3_DMG_TIMER.get()*20);
-        final int PALE_TERMINAL_DMG_INTERVAL = (int)(ChangedExposedServerConfig.PALE_TERMINAL_DMG_TIMER.get()*20);
-
-        final float PALE_STAGE1_DMG_AMOUNT = ChangedExposedServerConfig.PALE_STAGE1_DMG.get();
-        final float PALE_STAGE2_DMG_AMOUNT = ChangedExposedServerConfig.PALE_STAGE2_DMG.get();
-        final float PALE_STAGE3_DMG_AMOUNT = ChangedExposedServerConfig.PALE_STAGE3_DMG.get();
-        final float PALE_TERMINAL_DMG_AMOUNT = ChangedExposedServerConfig.PALE_TERMINAL_DMG.get();
+        final int INFECTED_THRESHOLD = (int)(ChangedExposedServerConfig.PALE_INFECTED_THRESHOLD.get()*20);
 
         // dont forget that i need this for threshold crossing messages!!
         PlayerDataUtil.setPreviousExposure(player, PlayerDataUtil.getExposure(player));
@@ -89,7 +77,7 @@ public class PaleImproved {
 
         if (exposure > 0 && isTransfurred) // decrease if transfurred
             exposure--;
-        if (exposure >= PALE_INFECTED_THRESHOLD && !isTransfurred && regression == 0) // increase if infected and not regressing
+        if (exposure >= INFECTED_THRESHOLD && !isTransfurred && regression == 0) // increase if infected and not regressing
             exposure++;
         if (exposure > 0 && regression > 0) { // decrease if regressing
             exposure--;
@@ -118,24 +106,45 @@ public class PaleImproved {
         // //////////////////// //
         // tick & apply effects //
         // //////////////////// //
-        // TODO: review, apply regression divider
         if (isTransfurred)
             return;
 
-        if (exposure >= PALE_STAGE1_THRESHOLD && exposure < PALE_STAGE2_THRESHOLD) {
-            if (exposure % PALE_STAGE1_DMG_INTERVAL < 5) {
-                player.hurt(ChangedDamageSources.PALE.source(player.level().registryAccess()), PALE_STAGE1_DMG_AMOUNT);}}
+        final int STAGE1_THRESHOLD = (int)(ChangedExposedServerConfig.PALE_STAGE1_THRESHOLD.get()*20);
+        final int STAGE2_THRESHOLD = (int)(ChangedExposedServerConfig.PALE_STAGE2_THRESHOLD.get()*20);
+        final int STAGE3_THRESHOLD = (int)(ChangedExposedServerConfig.PALE_STAGE3_THRESHOLD.get()*20);
+        final int TERMINAL_THRESHOLD = (int)(ChangedExposedServerConfig.PALE_TERMINAL_THRESHOLD.get()*20);
 
-        else if (exposure >= PALE_STAGE2_THRESHOLD && exposure < PALE_STAGE3_THRESHOLD) {
-            if (exposure % PALE_STAGE2_DMG_INTERVAL < 5) {
-                player.hurt(ChangedDamageSources.PALE.source(player.level().registryAccess()), PALE_STAGE2_DMG_AMOUNT);}}
+        final int STAGE1_DMG_INTERVAL = (int)(ChangedExposedServerConfig.PALE_STAGE1_DMG_TIMER.get()*20);
+        final int STAGE2_DMG_INTERVAL = (int)(ChangedExposedServerConfig.PALE_STAGE2_DMG_TIMER.get()*20);
+        final int STAGE3_DMG_INTERVAL = (int)(ChangedExposedServerConfig.PALE_STAGE3_DMG_TIMER.get()*20);
+        final int TERMINAL_DMG_INTERVAL = (int)(ChangedExposedServerConfig.PALE_TERMINAL_DMG_TIMER.get()*20);
 
-        else if (exposure >= PALE_STAGE3_THRESHOLD && exposure < PALE_TERMINAL_THRESHOLD) {
-            if (exposure % PALE_STAGE3_DMG_INTERVAL < 5) {
-                player.hurt(ChangedDamageSources.PALE.source(player.level().registryAccess()), PALE_STAGE3_DMG_AMOUNT);}}
+        final float STAGE1_DMG_AMOUNT = ChangedExposedServerConfig.PALE_STAGE1_DMG.get();
+        final float STAGE2_DMG_AMOUNT = ChangedExposedServerConfig.PALE_STAGE2_DMG.get();
+        final float STAGE3_DMG_AMOUNT = ChangedExposedServerConfig.PALE_STAGE3_DMG.get();
+        final float TERMINAL_DMG_AMOUNT = ChangedExposedServerConfig.PALE_TERMINAL_DMG.get();
 
-        else if (exposure >= PALE_TERMINAL_THRESHOLD) {
-            if (exposure % PALE_TERMINAL_DMG_INTERVAL < 5) {
-                player.hurt(ChangedDamageSources.PALE.source(player.level().registryAccess()), PALE_TERMINAL_DMG_AMOUNT);}}
+        double REGRESSION_INTERVAL_MULT = ChangedExposedServerConfig.PALE_ACTIVE_REGRESSION_MULTIPLIER.get();
+        if (regression > 0)
+            REGRESSION_INTERVAL_MULT = 1;
+
+        final DamageSource pale = ChangedDamageSources.PALE.source(player.level().registryAccess());
+
+        // stage 1 effects
+        if (exposure >= STAGE1_THRESHOLD && exposure < STAGE2_THRESHOLD) {
+            if (exposure % STAGE1_DMG_INTERVAL*REGRESSION_INTERVAL_MULT < 5) {
+                player.hurt(pale, STAGE1_DMG_AMOUNT);}}
+
+        else if (exposure >= STAGE2_THRESHOLD && exposure < STAGE3_THRESHOLD) {
+            if (exposure % STAGE2_DMG_INTERVAL*REGRESSION_INTERVAL_MULT < 5) {
+                player.hurt(pale, STAGE2_DMG_AMOUNT);}}
+
+        else if (exposure >= STAGE3_THRESHOLD && exposure < TERMINAL_THRESHOLD) {
+            if (exposure % STAGE3_DMG_INTERVAL*REGRESSION_INTERVAL_MULT < 5) {
+                player.hurt(pale, STAGE3_DMG_AMOUNT);}}
+
+        else if (exposure >= TERMINAL_THRESHOLD) {
+            if (exposure % TERMINAL_DMG_INTERVAL*REGRESSION_INTERVAL_MULT < 5) {
+                player.hurt(pale, TERMINAL_DMG_AMOUNT);}}
     }
 }

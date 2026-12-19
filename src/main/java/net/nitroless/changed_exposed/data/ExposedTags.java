@@ -7,8 +7,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.nitroless.changed_exposed.ChangedExposed;
 
-// TODO: implement
-// also maybe datagen
 public class ExposedTags {
     public static class ItemTags {
         public static final TagKey<Item> LIGHT_PALE_PROTECTION = tag("light_pale_protection");
